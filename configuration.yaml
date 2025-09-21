@@ -1,0 +1,12 @@
+site:
+  title: Qupid
+  description: A modern, fast, and flexible static site generator.
+  faviconUrl: /favicon.ico
+
+sections:
+  hero:
+    title: Welcome to Qupid
+    subtitle: Build your product's landing page with ease.
+    cta:
+      text: Download Now
+      link: /docs/getting-started
