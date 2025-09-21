@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import FullReload from 'vite-plugin-full-reload';
 import generateFile from 'vite-plugin-generate-file';
 
 import ConfigurationManager from './src/configuration/configuration-manager.ts';
@@ -15,6 +16,7 @@ export default defineConfig({
         data: new ConfigurationManager().getConfiguration(),
       },
     ]),
+    FullReload(['**/*.yaml'], { delay: 100 }),
   ],
   server: {
     watch: {

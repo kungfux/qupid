@@ -1,6 +1,6 @@
 site:
   title: Qupid
-  description: A modern, fast, and flexible static site generator.
+  description: Deploy landing pages for your product in seconds.
   faviconUrl: /favicon.ico
 
 sections:

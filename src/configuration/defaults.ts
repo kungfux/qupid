@@ -5,7 +5,7 @@ class Defaults {
     return {
       site: {
         title: "Qupid",
-        description: "Deploy landing pages for your product in seconds",
+        description: "Deploy landing pages for your product in seconds.",
         faviconUrl: "/favicon.ico",
       },
     } as Configuration;
