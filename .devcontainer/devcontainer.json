@@ -6,5 +6,7 @@
     "vscode": {
       "extensions": ["esbenp.prettier-vscode"]
     }
-  }
+  },
+  "forwardPorts": [5173],
+  "postCreateCommand": "npm i"
 }
