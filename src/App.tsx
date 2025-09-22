@@ -1,23 +1,17 @@
 import './App.css';
-import type { HeroSection } from './configuration/configuration';
-import { useAppConfig } from './hooks/useAppConfig';
-import Hero from './sections/Hero';
 
 function App() {
-  const config = useAppConfig();
+  document.title = 'Qupid';
 
   return (
     <>
-      {config?.sections &&
-        Object.entries(config.sections).map(([key, section]) => {
-
-          if (key === 'hero') {
-            const heroSection = section as HeroSection;
-            return <Hero key={key} title={heroSection.title} />;
-          }
-
-          return null;
-        })}
+      <div id="app">
+        <h1>📢 Oops! Something went wrong.</h1>
+        <p>
+          If you see this in your browser, then someone made a mistake in the
+          core project configuration. 😿
+        </p>
+      </div>
     </>
   );
 }

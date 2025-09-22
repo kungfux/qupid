@@ -7,16 +7,16 @@ import Defaults from './defaults';
 class ConfigurationManager {
   getConfiguration(): Configuration {
     if (this.readFromAction()) {
-      console.log('🎬 Use configuration from action input...');
+      console.log('📢 Use configuration from the action input...');
       return this.readFromAction() as Configuration;
     }
 
     if (this.loadFromYaml()) {
-      console.log('📄 Use configuration from configuration.yaml...');
+      console.log('📢 Use configuration from the configuration.yaml...');
       return this.loadFromYaml() as Configuration;
     }
 
-    console.log('🛠️ No user configuration found, use default one...');
+    console.log('🛠️ No user configuration defined, use the default one...');
     return new Defaults().get;
   }
 
