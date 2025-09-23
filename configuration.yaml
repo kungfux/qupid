@@ -1,12 +1,16 @@
 site:
   title: Qupid
-  description: Deploy landing pages for your product in seconds.
+  description: Build the website for your product with ease.
   faviconUrl: /favicon.ico
 
 sections:
   hero:
     title: Welcome to Qupid
-    subtitle: Build your product's landing page with ease.
-    cta:
-      text: Download Now
-      link: /docs/getting-started
+    subtitle: Build the website for your product with ease.
+    image: /hero.webp
+    primary-button:
+      text: Get Started
+      link: https://github.com/kungfux/qupid
+    secondary-button:
+      text: Learn More
+      link: https://github.com/kungfux/qupid

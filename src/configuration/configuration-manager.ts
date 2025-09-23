@@ -1,31 +1,37 @@
 import fs from 'fs';
 import { load as loadYaml } from 'js-yaml';
 
-import type { Configuration } from './configuration';
-import Defaults from './defaults';
+import type { Configuration } from './types/configuration';
 
 class ConfigurationManager {
+  private configurationFile = 'configuration.yaml';
+
+  private messageUseConfiguration = '📢 Using configuration from the {0} ...';
+  private messageNoConfiguration =
+    '⚠️ No user configuration found, using the default one...';
+
   getConfiguration(): Configuration {
     if (this.readFromAction()) {
-      console.log('📢 Use configuration from the action input...');
+      console.log(this.format(this.messageUseConfiguration, 'action input...'));
       return this.readFromAction() as Configuration;
     }
 
     if (this.loadFromYaml()) {
-      console.log('📢 Use configuration from the configuration.yaml...');
+      console.log(
+        this.format(this.messageUseConfiguration, this.configurationFile)
+      );
       return this.loadFromYaml() as Configuration;
     }
 
-    console.log('🛠️ No user configuration defined, use the default one...');
-    return new Defaults().get;
+    throw new Error(this.messageNoConfiguration);
   }
 
   private loadFromYaml(): Configuration | null {
-    if (!fs.existsSync('configuration.yaml')) {
+    if (!fs.existsSync(this.configurationFile)) {
       return null;
     }
 
-    const file = fs.readFileSync('configuration.yaml', 'utf8');
+    const file = fs.readFileSync(this.configurationFile, 'utf8');
     const data = loadYaml(file);
     return data as Configuration;
   }
@@ -33,6 +39,13 @@ class ConfigurationManager {
   private readFromAction(): Configuration | null {
     // TODO: Read from action input
     return null;
+  }
+
+  private format(template: string, ...args: string[]): string {
+    return template.replace(
+      /{(\d+)}/g,
+      (_, index) => args[Number(index)] ?? ''
+    );
   }
 }
 

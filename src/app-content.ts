@@ -1,10 +1,12 @@
 import { transformSync } from 'esbuild';
 
-import type { HeroSection } from './configuration/configuration';
 import ConfigurationManager from './configuration/configuration-manager';
+import type { HeroSection } from './configuration/types/hero-section';
 
 function GetContent(): string {
   const configuration = new ConfigurationManager().getConfiguration();
+
+  console.log('🛠️ Configuration:', JSON.stringify(configuration, null, 2));
 
   // TODO: Update favicon dynamically
   // TODO: Update meta description dynamically
@@ -12,25 +14,34 @@ function GetContent(): string {
   const jsx = `
 import React from 'react';
 
-import Hero from './sections/Hero';
+import '@/app-content.css';
+import { ThemeProvider } from '@/components/theme-provider';
+import Hero from '@/sections/hero';
 
 function App() {
   document.title = '${configuration?.site.title || 'Qupid'}';
 
   return (
-    <>
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       ${
         configuration?.sections &&
         Object.entries(configuration.sections).map(([key, section]) => {
           if (key === 'hero') {
-            const heroSection = section as HeroSection;
-            return `<Hero key='${key}' title='${heroSection.title}' />`;
+            const hero = section as HeroSection;
+            return `<Hero
+                      key="${key}"
+                      title="${hero.title}"
+                      subtitle="${hero.subtitle}"
+                      image="${hero.image || ''}"
+                      primaryButton={${JSON.stringify(hero['primary-button'])}}
+                      secondaryButton={${JSON.stringify(hero['secondary-button'])}}
+            />`;
           }
 
           return null;
         })
       }
-    </>
+    </ThemeProvider>
   );
 }
 
