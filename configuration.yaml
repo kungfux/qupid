@@ -4,13 +4,38 @@ site:
   faviconUrl: /favicon.ico
 
 sections:
-  hero:
+  header:
+    type: header
+    logo: /favicon-32x32.png
+    title: Qupid
+    links:
+      home:
+        text: Home
+        href: /
+      features:
+        text: Features
+        href: /#section1
+
+  hero1:
+    type: hero
     title: Welcome to Qupid
     subtitle: Build the website for your product with ease.
     image: /hero.webp
     primary-button:
       text: Get Started
-      link: https://github.com/kungfux/qupid
+      href: https://github.com/kungfux/qupid
     secondary-button:
       text: Learn More
-      link: https://github.com/kungfux/qupid
+      href: https://github.com/kungfux/qupid
+
+  hero2:
+    type: hero
+    title: Welcome to Qupid 2
+    subtitle: Build the website for your product with ease.
+    image: /hero.webp
+    primary-button:
+      text: Get Started
+      href: https://github.com/kungfux/qupid
+    secondary-button:
+      text: Learn More
+      href: https://github.com/kungfux/qupid

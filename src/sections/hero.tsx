@@ -3,6 +3,7 @@ import type { ButtonProps } from '@/configuration/types/button-props';
 import React from 'react';
 
 interface HeroProps {
+  id: string;
   title: string;
   subtitle?: string;
   image?: string;
@@ -11,6 +12,7 @@ interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({
+  id,
   title,
   subtitle,
   image,
@@ -18,15 +20,17 @@ const Hero: React.FC<HeroProps> = ({
   secondaryButton,
 }) => {
   return (
-    <section className="flex flex-col md:flex-row gap-16 items-center justify-center text-center mx-8 my-16">
-      <div className="relative w-3/4 md:w-1/2 h-auto rounded-lg">
-        <div className="absolute inset-0 rounded-lg shadow-[0_0_35px_#0ff] blur-xs" />
-        <img
-          src={image}
-          alt="Hero image"
-          className="relative z-10 rounded-lg"
-        />
-      </div>
+    <section id={id} className="flex flex-col md:flex-row gap-16 items-center justify-center text-center mx-8 my-16">
+      {image && (
+        <div className="relative w-3/4 md:w-1/2 h-auto rounded-lg">
+          <div className="absolute inset-0 rounded-lg shadow-[0_0_35px_#0ff] blur-xs" />
+          <img
+            src={image}
+            alt="Hero image"
+            className="relative z-10 rounded-lg"
+          />
+        </div>
+      )}
       <div className="max-w-2xl">
         <h1 className="text-5xl font-bold mb-4">{title}</h1>
         <p className="text-xl mb-6">{subtitle}</p>
@@ -35,7 +39,7 @@ const Hero: React.FC<HeroProps> = ({
             variant={'default'}
             size={'lg'}
             onClick={() => {
-              window.location.href = primaryButton?.link || '#';
+              window.location.href = primaryButton?.href || '#';
             }}
           >
             {primaryButton?.text}
@@ -44,7 +48,7 @@ const Hero: React.FC<HeroProps> = ({
             variant={'secondary'}
             size={'lg'}
             onClick={() => {
-              window.location.href = secondaryButton?.link || '#';
+              window.location.href = secondaryButton?.href || '#';
             }}
           >
             {secondaryButton?.text}

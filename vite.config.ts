@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
-import FullReload from 'vite-plugin-full-reload';
+import ViteRestart from 'vite-plugin-restart';
 
 import GetContent from './src/app-content.ts';
 import replaceSourceCode from './vite-plugin-replace-source-code.ts';
@@ -12,7 +12,9 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
-    FullReload(['**/*.yaml'], { delay: 100 }),
+    ViteRestart({
+      restart: ['**/*.yaml'],
+    }),
     replaceSourceCode({
       path: path.resolve(__dirname, './src/app.tsx'),
       sourceCode: GetContent(),
@@ -21,14 +23,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-    },
-  },
-  server: {
-    watch: {
-      usePolling: true,
-    },
-    hmr: {
-      host: 'localhost',
     },
   },
 });

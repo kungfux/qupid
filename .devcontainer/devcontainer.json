@@ -8,5 +8,5 @@
     }
   },
   "forwardPorts": [5173],
-  "postCreateCommand": "npm i"
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
 }

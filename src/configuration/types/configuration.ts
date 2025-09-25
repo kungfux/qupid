@@ -1,4 +1,4 @@
-import type { Section } from '../Section';
+import type { Section } from './section';
 import type { Site } from './site';
 
 export interface Configuration {
