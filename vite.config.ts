@@ -4,8 +4,14 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import ViteRestart from 'vite-plugin-restart';
 
-import GetContent from './src/app-content.ts';
-import replaceSourceCode from './vite-plugin-replace-source-code.ts';
+import ConfigurationManager from './src/configuration/configuration-manager';
+
+const configuration = JSON.stringify(
+  new ConfigurationManager().getConfiguration(),
+  null,
+  2
+);
+console.log('🛠️ Configuration:', configuration);
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -15,14 +21,13 @@ export default defineConfig({
     ViteRestart({
       restart: ['**/*.yaml'],
     }),
-    replaceSourceCode({
-      path: path.resolve(__dirname, './src/app.tsx'),
-      sourceCode: GetContent(),
-    }),
   ],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
+  },
+  define: {
+    __APP_CONFIG__: configuration,
   },
 });
