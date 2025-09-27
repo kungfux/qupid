@@ -5,6 +5,7 @@ import { defineConfig } from 'vite';
 import ViteRestart from 'vite-plugin-restart';
 
 import ConfigurationManager from './src/configuration/configuration-manager';
+import applyTheme from './vite-plugin-apply-theme';
 
 const configuration = JSON.stringify(
   new ConfigurationManager().getConfiguration(),
@@ -13,7 +14,6 @@ const configuration = JSON.stringify(
 );
 console.log('🛠️ Configuration:', configuration);
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
@@ -21,6 +21,7 @@ export default defineConfig({
     ViteRestart({
       restart: ['**/*.yaml'],
     }),
+    applyTheme({ theme: JSON.parse(configuration).theme || {} }),
   ],
   resolve: {
     alias: {

@@ -9,11 +9,13 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ logo, title, links }) => {
   return (
-    <header className="sticky top-0 w-full shadow-md flex flex-row items-center gap-4 z-100 bg-background text-foreground">
-      <div className="flex flex-row items-center gap-2 mx-4 my-2">
-        {logo && <img src={logo} alt="Logo" className="h-12 mx-auto my-4" />}
-        {title && <h1 className="font-bold">{title}</h1>}
-      </div>
+    <header className="sticky top-0 min-h-12 w-full shadow-md flex flex-row items-center gap-4 z-50 bg-background text-foreground">
+      <a href="/">
+        <div className="flex flex-row items-center gap-2 mx-4 my-2">
+          {logo && <img src={logo} alt="Logo" className="mx-auto my-2" />}
+          {title && <h1 className="font-bold whitespace-nowrap">{title}</h1>}
+        </div>
+      </a>
       <div className="flex flex-row items-center justify-center w-full">
         {links &&
           Object.entries(links).map(([key, link]) => (
