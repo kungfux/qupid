@@ -34,18 +34,13 @@ const Header: React.FC<HeaderProps> = ({ logo, title, links }) => {
       observer.observe(containerRef.current);
     }
 
-    window.addEventListener('resize', checkOverflow);
-
-    checkOverflow();
-
     return () => {
       observer.disconnect();
-      window.removeEventListener('resize', checkOverflow);
     };
   }, []);
 
   return (
-    <header className="sticky top-0 min-h-12 w-full shadow-md flex items-center justify-between px-4 z-50 bg-background text-foreground">
+    <header className="sticky top-0 min-h-12 w-full shadow-xs border-b flex items-center justify-between px-4 py-4 z-50 bg-background text-foreground">
       {isOverflowing && (
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger className="p-2">
@@ -74,11 +69,13 @@ const Header: React.FC<HeaderProps> = ({ logo, title, links }) => {
 
       <a
         href="/"
-        className="inline-flex whitespace-nowrap items-center justify-center text-sm rounded-xs h-8 px-3 hover:bg-accent hover:text-accent-foreground transition-all"
+        className="inline-flex whitespace-nowrap items-center justify-center text-sm rounded-xs min-h-8 px-3 hover:bg-accent hover:text-accent-foreground transition-all"
       >
         <div className="flex items-center gap-2">
-          {logo && <img src={logo} alt="Logo" className="h-8 w-auto" />}
-          {title && <h1 className="font-bold whitespace-nowrap text-2xl">{title}</h1>}
+          {logo && <img src={logo} alt="Logo" className="w-auto" />}
+          {title && (
+            <h1 className="font-bold whitespace-nowrap text-lg">{title}</h1>
+          )}
         </div>
       </a>
 

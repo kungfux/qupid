@@ -7,7 +7,7 @@ sections:
   header:
     type: header
     logo: /favicon-32x32.png
-    title: Qupid
+    title: qupid
     links:
       home:
         text: Home
@@ -15,6 +15,16 @@ sections:
       features:
         text: Features
         href: /#section1
+      docs:
+        text: Docs
+      github:
+        text: Premium Corporate Support
+      pricing:
+        text: Pricing
+      about:
+        text: About
+      contacts:
+        text: Contacts
 
   hero1:
     type: hero
@@ -30,7 +40,7 @@ sections:
 
   hero2:
     type: hero
-    title: Welcome to Qupid 2
+    title: Welcome to Qupid
     subtitle: Build the website for your product with ease.
     image: /hero.webp
     primary-button:
@@ -39,6 +49,9 @@ sections:
     secondary-button:
       text: Learn More
       href: https://github.com/kungfux/qupid
+
+  footer:
+    type: footer
 
 theme:
   # Generate your own theme by https://tweakcn.com/
