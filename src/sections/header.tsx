@@ -1,17 +1,14 @@
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
+import { Image } from '@/components/ui/image';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
+import type { ImageProps } from '@/configuration/types/image-props';
 import type { LinkProps } from '@/configuration/types/link-props';
+import { cn } from '@/lib/utils';
 import { MenuIcon } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 
 interface HeaderProps {
-  logo?: string;
+  logo?: ImageProps;
   title?: string;
   links?: Record<string, LinkProps>;
 }
@@ -46,11 +43,8 @@ const Header: React.FC<HeaderProps> = ({ logo, title, links }) => {
           <SheetTrigger className="p-2">
             <MenuIcon className="h-5 w-5" />
           </SheetTrigger>
-          <SheetContent side="left" className="w-[400px] sm:w-[540px]">
-            <SheetHeader>
-              <SheetTitle className="font-medium">Menu</SheetTitle>
-            </SheetHeader>
-            <div className="flex flex-col gap-3 px-6 py-3">
+          <SheetContent side="left">
+            <div className="flex flex-col gap-3 px-6 py-6">
               {links &&
                 Object.entries(links).map(([key, link]) => (
                   <a
@@ -67,35 +61,40 @@ const Header: React.FC<HeaderProps> = ({ logo, title, links }) => {
         </Sheet>
       )}
 
-      <a
-        href="/"
-        className="inline-flex whitespace-nowrap items-center justify-center text-sm rounded-xs min-h-8 px-3 hover:bg-accent hover:text-accent-foreground transition-all"
-      >
-        <div className="flex items-center gap-2">
-          {logo && <img src={logo} alt="Logo" className="w-auto" />}
+      {(logo || title) && (
+        <a
+          href="/"
+          className="inline-flex whitespace-nowrap items-center justify-center gap-2 text-sm min-h-8 hover:text-accent-foreground transition-all"
+        >
+          {(logo?.href || logo?.fa) && <Image props={logo} className="pr-3" />}
           {title && (
-            <h1 className="font-bold whitespace-nowrap text-lg">{title}</h1>
+            <h1 className="font-bold whitespace-nowrap text-lg leading-none">
+              {title}
+            </h1>
           )}
-        </div>
-      </a>
+        </a>
+      )}
 
-      <div
-        ref={containerRef}
-        className={`flex flex-row items-center gap-2 overflow-hidden flex-1 justify-center ${
-          isOverflowing ? 'invisible' : ''
-        }`}
-      >
-        {links &&
-          Object.entries(links).map(([key, link]) => (
-            <a
-              key={key}
-              href={link.href}
-              className="inline-flex whitespace-nowrap items-center justify-center text-sm font-medium rounded-xs h-8 px-3 hover:bg-accent hover:text-accent-foreground transition-all"
-            >
-              {link.text}
-            </a>
-          ))}
-      </div>
+      {links && (
+        <div
+          ref={containerRef}
+          className={cn(
+            'flex flex-row items-center gap-2 overflow-hidden flex-1 justify-center',
+            isOverflowing ? 'invisible' : ''
+          )}
+        >
+          {links &&
+            Object.entries(links).map(([key, link]) => (
+              <a
+                key={key}
+                href={link.href}
+                className="inline-flex whitespace-nowrap items-center justify-center text-sm font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground transition-all"
+              >
+                {link.text}
+              </a>
+            ))}
+        </div>
+      )}
 
       <ThemeToggle className="ml-4" />
     </header>

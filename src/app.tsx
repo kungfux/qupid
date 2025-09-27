@@ -1,9 +1,11 @@
 import { ThemeProvider } from '@/components/theme-provider';
 
 import './app.css';
-import type { HeaderSection } from './configuration/types/header-section';
-import type { HeroSection } from './configuration/types/hero-section';
+import type { FooterSection } from './configuration/sections/footer.section';
+import type { HeaderSection } from './configuration/sections/header.section';
+import type { HeroSection } from './configuration/sections/hero.section';
 import type { Section } from './configuration/types/section';
+import Footer from './sections/footer';
 import Header from './sections/header';
 import Hero from './sections/hero';
 
@@ -27,6 +29,20 @@ function App() {
                 logo={header.logo}
                 title={header.title}
                 links={header.links}
+              />
+            );
+          }
+
+          if (type === 'footer') {
+            const footer = section as FooterSection;
+            return (
+              <Footer
+                key={key}
+                logo={footer.logo}
+                title={footer.title}
+                description={footer.description}
+                copyright={footer.copyright}
+                links={footer.links}
               />
             );
           }

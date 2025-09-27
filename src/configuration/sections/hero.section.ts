@@ -1,5 +1,5 @@
-import type { ButtonProps } from './button-props';
-import type { Section } from './section';
+import type { ButtonProps } from '../types/button-props';
+import type { Section } from '../types/section';
 
 export interface HeroSection extends Section {
   type: 'hero';

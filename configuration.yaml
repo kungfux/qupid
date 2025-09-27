@@ -6,25 +6,27 @@ site:
 sections:
   header:
     type: header
-    logo: /favicon-32x32.png
-    title: qupid
+    logo:
+      href: /favicon-24x24.png
+      fa:
+      invert: 'light'
+    title: Qupid
     links:
       home:
         text: Home
-        href: /
+        href: '#section1'
       features:
         text: Features
-        href: /#section1
-      docs:
-        text: Docs
-      github:
-        text: Premium Corporate Support
+        href: '#section2'
       pricing:
-        text: Pricing
+        text: Docs
+        href: https://github.com/kungfux/qupid/blob/main/README.md
+      faq:
+        text: FAQ
+        href:
       about:
         text: About
-      contacts:
-        text: Contacts
+        href:
 
   hero1:
     type: hero
@@ -36,7 +38,7 @@ sections:
       href: https://github.com/kungfux/qupid
     secondary-button:
       text: Learn More
-      href: https://github.com/kungfux/qupid
+      href: https://github.com/kungfux/qupid/blob/main/README.md
 
   hero2:
     type: hero
@@ -50,8 +52,37 @@ sections:
       text: Learn More
       href: https://github.com/kungfux/qupid
 
+  hero3:
+    type: hero
+    title: Welcome to Qupid
+    subtitle: Build the website for your product with ease.
+    image: /hero.webp
+    primary-button:
+      text: Get Started
+      href: https://github.com/kungfux/qupid
+    secondary-button:
+      text: Learn More
+      href: https://github.com/kungfux/qupid
+
   footer:
     type: footer
+    logo:
+      href: /favicon-24x24.png
+      fa:
+      invert: 'light'
+    title: Qupid
+    description: Build the website for your product with ease.
+    copyright: © {year} Qupid. All rights reserved.
+    links:
+      github:
+        icon: fab fa-github
+        href: https://github.com/kungfux/qupid
+      linkedin:
+        icon: fab fa-linkedin
+        href: https://www.linkedin.com/in/kungfux/
+      website:
+        icon: fas fa-globe
+        href: https://kungfux.github.io
 
 theme:
   # Generate your own theme by https://tweakcn.com/

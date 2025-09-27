@@ -1,4 +1,5 @@
 export interface LinkProps {
-  text: string;
+  text?: string;
+  icon?: string;
   href: string;
 }
