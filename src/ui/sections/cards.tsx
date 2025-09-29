@@ -1,23 +1,7 @@
-import type { CardProps } from '@/configuration/types/card-props';
+import type { CardsSection } from '@/configuration/types/sections/cards-section';
 import { Card } from '@/ui/components/card';
 
-export interface CardsSectionProps {
-  id: string;
-  title?: string;
-  description?: string;
-  cards?: Array<CardProps>;
-}
-
-const Cards: React.FC<CardsSectionProps> = ({
-  id,
-  title,
-  description,
-  cards,
-}) => {
-  cards?.forEach((card) => {
-    console.log(card.title);
-  });
-
+const Cards: React.FC<CardsSection> = ({ id, title, description, cards }) => {
   return (
     <section
       id={id}

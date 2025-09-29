@@ -1,11 +1,23 @@
 import { ThemeProvider } from '@/theme-provider';
 
 import './app.css';
-import type { CardsSection } from './configuration/sections/cards.section';
-import type { FooterSection } from './configuration/sections/footer.section';
-import type { HeaderSection } from './configuration/sections/header.section';
-import type { HeroSection } from './configuration/sections/hero.section';
 import type { Section } from './configuration/types/section';
+import {
+  CARDS_SECTION_TYPE,
+  type CardsSection,
+} from './configuration/types/sections/cards-section';
+import {
+  FOOTER_SECTION_TYPE,
+  type FooterSection,
+} from './configuration/types/sections/footer-section';
+import {
+  HEADER_SECTION_TYPE,
+  type HeaderSection,
+} from './configuration/types/sections/header-section';
+import {
+  HERO_SECTION_TYPE,
+  type HeroSection,
+} from './configuration/types/sections/hero-section';
 import Cards from './ui/sections/cards';
 import Footer from './ui/sections/footer';
 import Header from './ui/sections/header';
@@ -23,7 +35,7 @@ function App() {
         Object.entries(configuration.sections).map(([key, section], index) => {
           const type = (section as Section).type;
 
-          if (type === 'header') {
+          if (type === HEADER_SECTION_TYPE) {
             const header = section as HeaderSection;
             return (
               <Header
@@ -35,7 +47,35 @@ function App() {
             );
           }
 
-          if (type === 'footer') {
+          if (type === HERO_SECTION_TYPE) {
+            const hero = section as HeroSection;
+            return (
+              <Hero
+                id={('section' + index) as string}
+                key={key}
+                title={hero.title}
+                subtitle={hero.subtitle}
+                image={hero.image || ''}
+                primary-button={hero['primary-button']}
+                secondary-button={hero['secondary-button']}
+              />
+            );
+          }
+
+          if (type === CARDS_SECTION_TYPE) {
+            const cards = section as CardsSection;
+            return (
+              <Cards
+                id={('section' + index) as string}
+                key={key}
+                title={cards.title}
+                description={cards.description}
+                cards={cards.cards}
+              />
+            );
+          }
+
+          if (type === FOOTER_SECTION_TYPE) {
             const footer = section as FooterSection;
             return (
               <Footer
@@ -45,34 +85,6 @@ function App() {
                 description={footer.description}
                 copyright={footer.copyright}
                 links={footer.links}
-              />
-            );
-          }
-
-          if (type === 'hero') {
-            const hero = section as HeroSection;
-            return (
-              <Hero
-                id={('section' + index) as string}
-                key={key}
-                title={hero.title}
-                subtitle={hero.subtitle}
-                image={hero.image || ''}
-                primaryButton={hero['primary-button']}
-                secondaryButton={hero['secondary-button']}
-              />
-            );
-          }
-
-          if (type === 'cards') {
-            const cards = section as CardsSection;
-            return (
-              <Cards
-                id={('section' + index) as string}
-                key={key}
-                title={cards.title}
-                description={cards.description}
-                cards={cards.cards}
               />
             );
           }

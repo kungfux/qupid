@@ -1,3 +1,3 @@
 export interface Section {
-  type: string;
+  type?: string;
 }

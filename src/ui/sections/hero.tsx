@@ -1,23 +1,14 @@
-import type { ButtonProps } from '@/configuration/types/button-props';
+import type { HeroSection } from '@/configuration/types/sections/hero-section';
 import { Button } from '@/ui/components/button';
 import React from 'react';
 
-interface HeroProps {
-  id: string;
-  title: string;
-  subtitle?: string;
-  image?: string;
-  primaryButton?: ButtonProps;
-  secondaryButton?: ButtonProps;
-}
-
-const Hero: React.FC<HeroProps> = ({
+const Hero: React.FC<HeroSection> = ({
   id,
   title,
   subtitle,
   image,
-  primaryButton,
-  secondaryButton,
+  ['primary-button']: primaryButton,
+  ['secondary-button']: secondaryButton,
 }) => {
   return (
     <section

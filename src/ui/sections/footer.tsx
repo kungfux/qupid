@@ -1,18 +1,9 @@
-import type { ImageProps } from '@/configuration/types/image-props';
-import type { LinkProps } from '@/configuration/types/link-props';
+import type { FooterSection } from '@/configuration/types/sections/footer-section';
 import { cn } from '@/lib/utils';
 import { Image } from '@/ui/components/image';
 import type React from 'react';
 
-export interface FooterProps {
-  logo?: ImageProps;
-  title?: string;
-  description?: string;
-  copyright?: string;
-  links?: Record<string, LinkProps>;
-}
-
-const Footer: React.FC<FooterProps> = ({
+const Footer: React.FC<FooterSection> = ({
   logo,
   title,
   description,

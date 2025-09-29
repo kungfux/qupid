@@ -1,5 +1,4 @@
-import type { ImageProps } from '@/configuration/types/image-props';
-import type { LinkProps } from '@/configuration/types/link-props';
+import type { HeaderSection } from '@/configuration/types/sections/header-section';
 import { cn } from '@/lib/utils';
 import { Image } from '@/ui/components/image';
 import { Sheet, SheetContent, SheetTrigger } from '@/ui/components/sheet';
@@ -7,13 +6,7 @@ import { ThemeToggle } from '@/ui/components/theme-toggle';
 import { MenuIcon } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 
-interface HeaderProps {
-  logo?: ImageProps;
-  title?: string;
-  links?: Record<string, LinkProps>;
-}
-
-const Header: React.FC<HeaderProps> = ({ logo, title, links }) => {
+const Header: React.FC<HeaderSection> = ({ logo, title, links }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
