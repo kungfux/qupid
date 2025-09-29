@@ -1,10 +1,12 @@
 import { ThemeProvider } from '@/components/theme-provider';
 
 import './app.css';
+import type { CardsSection } from './configuration/sections/cards.section';
 import type { FooterSection } from './configuration/sections/footer.section';
 import type { HeaderSection } from './configuration/sections/header.section';
 import type { HeroSection } from './configuration/sections/hero.section';
 import type { Section } from './configuration/types/section';
+import Cards from './sections/cards';
 import Footer from './sections/footer';
 import Header from './sections/header';
 import Hero from './sections/hero';
@@ -58,6 +60,19 @@ function App() {
                 image={hero.image || ''}
                 primaryButton={hero['primary-button']}
                 secondaryButton={hero['secondary-button']}
+              />
+            );
+          }
+
+          if (type === 'cards') {
+            const cards = section as CardsSection;
+            return (
+              <Cards
+                id={('section' + index) as string}
+                key={key}
+                title={cards.title}
+                description={cards.description}
+                cards={cards.cards}
               />
             );
           }

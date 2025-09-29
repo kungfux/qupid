@@ -20,13 +20,12 @@ const Hero: React.FC<HeroProps> = ({
   secondaryButton,
 }) => {
   return (
-    <section id={id} className="flex flex-col md:flex-row gap-16 items-center justify-center text-center mx-8 my-16">
+    <section id={id} className="flex flex-col md:flex-row gap-16 items-center justify-center text-center mx-4 my-16">
       {image && (
         <div className="relative w-3/4 md:w-1/2 h-auto rounded-lg">
-          <div className="absolute inset-0 rounded-lg shadow-[0_0_35px_#0ff] blur-xs" />
+          <div className="absolute inset-0 rounded-lg ring-8 blur-md" />
           <img
             src={image}
-            alt="Hero image"
             className="relative z-10 rounded-lg"
           />
         </div>

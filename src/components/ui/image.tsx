@@ -12,9 +12,9 @@ export function Image({
   className?: string;
 }) {
   const invert =
-    props?.invert === ImageInvert.LIGHT
+    props?.['invert-on'] === ImageInvert.LIGHT
       ? 'invert dark:invert-0'
-      : props?.invert === ImageInvert.DARK
+      : props?.['invert-on'] === ImageInvert.DARK
         ? 'dark:invert invert-0'
         : '';
 

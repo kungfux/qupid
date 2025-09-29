@@ -88,7 +88,7 @@ const Header: React.FC<HeaderProps> = ({ logo, title, links }) => {
               <a
                 key={key}
                 href={link.href}
-                className="inline-flex whitespace-nowrap items-center justify-center text-sm font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground transition-all"
+                className="inline-flex whitespace-nowrap items-center justify-center text-sm font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground hover:border-b hover:border-b-accent-foreground transition-all"
               >
                 {link.text}
               </a>

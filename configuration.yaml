@@ -9,7 +9,7 @@ sections:
     logo:
       href: /favicon-24x24.png
       fa:
-      invert: 'light'
+      invert-on: 'light'
     title: Qupid
     links:
       home:
@@ -28,7 +28,7 @@ sections:
         text: About
         href:
 
-  hero1:
+  hero:
     type: hero
     title: Welcome to Qupid
     subtitle: Build the website for your product with ease.
@@ -40,36 +40,45 @@ sections:
       text: Learn More
       href: https://github.com/kungfux/qupid/blob/main/README.md
 
-  hero2:
-    type: hero
-    title: Welcome to Qupid
-    subtitle: Build the website for your product with ease.
-    image: /hero.webp
-    primary-button:
-      text: Get Started
-      href: https://github.com/kungfux/qupid
-    secondary-button:
-      text: Learn More
-      href: https://github.com/kungfux/qupid
-
-  hero3:
-    type: hero
-    title: Welcome to Qupid
-    subtitle: Build the website for your product with ease.
-    image: /hero.webp
-    primary-button:
-      text: Get Started
-      href: https://github.com/kungfux/qupid
-    secondary-button:
-      text: Learn More
-      href: https://github.com/kungfux/qupid
+  features:
+    type: cards
+    title: Features
+    description: Explore the powerful features of Qupid.
+    cards:
+      - title: Easy to Use
+        description: Configure content by modifying a single file to create stunning websites.
+        icon: fas fa-magic
+      - title: GitHub Integration
+        description: Seamlessly integrate with GitHub Actions for easy deployment.
+        icon: fab fa-github
+      - title: Sections-based Layout
+        description: Flexible sections-based layout for easy content organization and management.
+        icon: fas fa-th-large
+      - title: Customizable
+        description: Customize theme for your website to match your brand and style.
+        icon: fas fa-paint-brush
+      - title: Responsive Design
+        description: Looks great on all devices, from desktops to mobile phones.
+        icon: fas fa-mobile-alt
+      - title: Dark Mode
+        description: Built-in dark mode support for a better user experience.
+        icon: fas fa-moon
+      - title: SEO Friendly
+        description: Built with best practices for search engine optimization.
+        icon: fas fa-search
+      - title: Built-in Analytics
+        description: Track visitor behavior and site performance with integrated analytics tools.
+        icon: fas fa-chart-pie
+      - title: Open Source
+        description: Free to use and modify, built by the community.
+        icon: fas fa-code-branch
 
   footer:
     type: footer
     logo:
       href: /favicon-24x24.png
       fa:
-      invert: 'light'
+      invert-on: 'light'
     title: Qupid
     description: Build the website for your product with ease.
     copyright: © {year} Qupid. All rights reserved.
