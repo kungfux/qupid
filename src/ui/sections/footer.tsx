@@ -1,7 +1,7 @@
-import { Image } from '@/components/ui/image';
 import type { ImageProps } from '@/configuration/types/image-props';
 import type { LinkProps } from '@/configuration/types/link-props';
 import { cn } from '@/lib/utils';
+import { Image } from '@/ui/components/image';
 import type React from 'react';
 
 export interface FooterProps {

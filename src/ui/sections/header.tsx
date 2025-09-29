@@ -1,9 +1,9 @@
-import { Image } from '@/components/ui/image';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
 import type { ImageProps } from '@/configuration/types/image-props';
 import type { LinkProps } from '@/configuration/types/link-props';
 import { cn } from '@/lib/utils';
+import { Image } from '@/ui/components/image';
+import { Sheet, SheetContent, SheetTrigger } from '@/ui/components/sheet';
+import { ThemeToggle } from '@/ui/components/theme-toggle';
 import { MenuIcon } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 

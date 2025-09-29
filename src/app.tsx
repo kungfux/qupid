@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@/components/theme-provider';
+import { ThemeProvider } from '@/theme-provider';
 
 import './app.css';
 import type { CardsSection } from './configuration/sections/cards.section';
@@ -6,10 +6,10 @@ import type { FooterSection } from './configuration/sections/footer.section';
 import type { HeaderSection } from './configuration/sections/header.section';
 import type { HeroSection } from './configuration/sections/hero.section';
 import type { Section } from './configuration/types/section';
-import Cards from './sections/cards';
-import Footer from './sections/footer';
-import Header from './sections/header';
-import Hero from './sections/hero';
+import Cards from './ui/sections/cards';
+import Footer from './ui/sections/footer';
+import Header from './ui/sections/header';
+import Hero from './ui/sections/hero';
 
 // @ts-expect-error injected at build time
 const configuration = __APP_CONFIG__;

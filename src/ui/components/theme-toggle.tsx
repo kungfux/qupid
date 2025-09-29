@@ -1,5 +1,5 @@
-import { useTheme } from '@/components/theme-provider';
-import { Button } from '@/components/ui/button';
+import { useTheme } from '@/theme-provider';
+import { Button } from '@/ui/components/button';
 import { Moon, Sun } from 'lucide-react';
 
 export function ThemeToggle({ className }: { className?: string }) {

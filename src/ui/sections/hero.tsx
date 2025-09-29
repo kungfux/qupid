@@ -1,5 +1,5 @@
-import { Button } from '@/components/ui/button';
 import type { ButtonProps } from '@/configuration/types/button-props';
+import { Button } from '@/ui/components/button';
 import React from 'react';
 
 interface HeroProps {
@@ -20,14 +20,14 @@ const Hero: React.FC<HeroProps> = ({
   secondaryButton,
 }) => {
   return (
-    <section id={id} className="flex flex-col md:flex-row gap-16 items-center justify-center text-center mx-4 my-16">
+    <section
+      id={id}
+      className="flex flex-col md:flex-row gap-16 items-center justify-center text-center mx-4 my-16"
+    >
       {image && (
         <div className="relative w-3/4 md:w-1/2 h-auto rounded-lg">
           <div className="absolute inset-0 rounded-lg ring-8 blur-md" />
-          <img
-            src={image}
-            className="relative z-10 rounded-lg"
-          />
+          <img src={image} className="relative z-10 rounded-lg" />
         </div>
       )}
       <div className="max-w-2xl">

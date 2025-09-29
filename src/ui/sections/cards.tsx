@@ -1,5 +1,5 @@
-import { Card } from '@/components/ui/card';
 import type { CardProps } from '@/configuration/types/card-props';
+import { Card } from '@/ui/components/card';
 
 export interface CardsSectionProps {
   id: string;
