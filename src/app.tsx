@@ -39,7 +39,7 @@ function App() {
       )}
 
       {configuration?.sections && (
-        <main className="grow mx-6">
+        <main className="flex flex-col gap-12 my-6 mx-6">
           <Sections sections={configuration.sections} />
         </main>
       )}

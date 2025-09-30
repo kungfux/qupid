@@ -25,7 +25,7 @@ function Sections({ sections }: Record<string, Section>) {
               key={key}
               title={hero.title}
               subtitle={hero.subtitle}
-              image={hero.image || ''}
+              image={hero.image}
               primary-button={hero['primary-button']}
               secondary-button={hero['secondary-button']}
             />

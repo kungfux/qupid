@@ -32,7 +32,9 @@ sections:
     type: hero
     title: Welcome to Qupid
     subtitle: Build the website for your product with ease.
-    image: /hero.webp
+    image:
+      href: /hero.webp
+      invert-on: 'light'
     primary-button:
       text: Get Started
       href: https://github.com/kungfux/qupid

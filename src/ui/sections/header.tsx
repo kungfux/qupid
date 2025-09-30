@@ -59,7 +59,7 @@ const Header = ({ logo, title, links }: HeaderSection) => {
           href="/"
           className="inline-flex whitespace-nowrap items-center justify-center gap-2 text-sm min-h-8 hover:text-accent-foreground transition-all"
         >
-          {(logo?.href || logo?.fa) && <Image props={logo} className="pr-3" />}
+          {logo && <Image props={logo} className="" />}
           {title && (
             <h1 className="font-bold whitespace-nowrap text-lg leading-none">
               {title}

@@ -1,5 +1,6 @@
 import type { HeroSection } from '@/configuration/types/sections/hero-section';
 import { Button } from '@/ui/components/button';
+import { Image } from '../components/image';
 
 const Hero = ({
   id,
@@ -17,7 +18,7 @@ const Hero = ({
       {image && (
         <div className="relative w-3/4 md:w-1/2 h-auto rounded-lg">
           <div className="absolute inset-0 rounded-lg ring-8 blur-md" />
-          <img src={image} className="relative z-10 rounded-lg" />
+          <Image props={image} className="relative z-10 rounded-lg" />
         </div>
       )}
       {(title || subtitle) && (

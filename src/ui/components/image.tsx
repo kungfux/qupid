@@ -19,15 +19,8 @@ export function Image({
         : '';
 
   return props && props?.href ? (
-    <img src={props.href} className={cn('w-auto', invert)} />
+    <img src={props.href} className={cn(className, invert)} />
   ) : (
-    <i
-      className={cn(
-        'text-lg leading-none mt-[1px]',
-        props?.fa,
-        invert,
-        className
-      )}
-    ></i>
+    <i className={cn(props?.fa, invert, className)}></i>
   );
 }
