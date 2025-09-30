@@ -1,15 +1,14 @@
 import type { FooterSection } from '@/configuration/types/sections/footer-section';
 import { cn } from '@/lib/utils';
 import { Image } from '@/ui/components/image';
-import type React from 'react';
 
-const Footer: React.FC<FooterSection> = ({
+const Footer = ({
   logo,
   title,
   description,
   copyright,
   links,
-}) => {
+}: FooterSection) => {
   return (
     <footer className="w-full border-t py-4">
       <div className="flex flex-col md:flex-row w-full md:max-w-3/4 mx-auto justify-between items-center">

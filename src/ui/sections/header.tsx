@@ -4,9 +4,9 @@ import { Image } from '@/ui/components/image';
 import { Sheet, SheetContent, SheetTrigger } from '@/ui/components/sheet';
 import { ThemeToggle } from '@/ui/components/theme-toggle';
 import { MenuIcon } from 'lucide-react';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const Header: React.FC<HeaderSection> = ({ logo, title, links }) => {
+const Header = ({ logo, title, links }: HeaderSection) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
@@ -81,7 +81,7 @@ const Header: React.FC<HeaderSection> = ({ logo, title, links }) => {
               <a
                 key={key}
                 href={link.href}
-                className="inline-flex whitespace-nowrap items-center justify-center text-sm font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground hover:border-b hover:border-b-accent-foreground transition-all"
+                className="inline-flex whitespace-nowrap items-center justify-center font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground hover:border-b hover:border-b-accent-foreground transition-all"
               >
                 {link.text}
               </a>

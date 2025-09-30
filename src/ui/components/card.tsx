@@ -6,7 +6,7 @@ export function Card({ props }: { props: CardProps }) {
   return (
     <div className="group flex flex-col gap-6 items-center justify-center text-center rounded-lg p-6">
       {props.icon && (
-        <span className="relative rounded-full p-4 bg-accent-foreground ring-4 group-hover:ring-8 transition-all">
+        <span className="relative rounded-full p-4 bg-accent-foreground group-hover:scale-125 transition-all">
           <Image props={{ fa: props.icon }} className="fa-2x" />
         </span>
       )}
