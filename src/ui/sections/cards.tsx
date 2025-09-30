@@ -5,7 +5,7 @@ const Cards = ({ id, title, description, cards }: CardsSection) => {
   return (
     <section
       id={id}
-      className="flex flex-col gap-3 items-center justify-center my-16"
+      className="flex flex-col gap-3 items-center justify-center"
     >
       {(title || description) && (
         <div className="mb-8">

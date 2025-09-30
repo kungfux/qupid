@@ -4,10 +4,10 @@ import { Image } from './image';
 
 export function Card({ props }: { props: CardProps }) {
   return (
-    <div className="group flex flex-col gap-6 items-center justify-start text-center rounded-lg">
+    <div className="flex flex-col gap-6 items-center justify-start text-center rounded-lg">
       {props.icon && (
-        <span className="relative rounded-full p-4 bg-accent-foreground group-hover:scale-125 transition-all">
-          <Image props={{ fa: props.icon }} className="fa-2x" />
+        <span className="flex items-center justify-center aspect-square rounded-full p-4 bg-accent-foreground">
+          <Image props={{ fa: props.icon }} className="fa-2x text-background" />
         </span>
       )}
       {props.title && <h2 className="text-xl font-bold">{props.title}</h2>}

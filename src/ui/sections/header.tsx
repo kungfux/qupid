@@ -30,7 +30,7 @@ const Header = ({ logo, title, links }: HeaderSection) => {
   }, []);
 
   return (
-    <header className="sticky top-0 min-h-12 w-full shadow-xs border-b flex items-center justify-between px-4 py-4 z-50 bg-background text-foreground">
+    <header className="sticky top-0 min-h-12 w-full shadow-xs border-b flex items-center justify-between px-4 lg:px-32 py-4 z-50 bg-background text-foreground">
       {isOverflowing && (
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger className="p-2">
@@ -81,7 +81,7 @@ const Header = ({ logo, title, links }: HeaderSection) => {
               <a
                 key={key}
                 href={link.href}
-                className="inline-flex whitespace-nowrap items-center justify-center font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground hover:border-b hover:border-b-accent-foreground transition-all"
+                className="inline-flex whitespace-nowrap items-center justify-center text-muted-foreground font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground hover:border-b hover:border-b-accent-foreground transition-all"
               >
                 {link.text}
               </a>

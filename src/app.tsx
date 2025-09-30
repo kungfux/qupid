@@ -39,7 +39,7 @@ function App() {
       )}
 
       {configuration?.sections && (
-        <main className="flex flex-col gap-12 my-6 mx-6">
+        <main className="flex flex-col gap-32 py-8 md:py-16 lg:py-18 px-6 md:px-12 lg:px-32">
           <Sections sections={configuration.sections} />
         </main>
       )}

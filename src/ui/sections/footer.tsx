@@ -10,8 +10,8 @@ const Footer = ({
   links,
 }: FooterSection) => {
   return (
-    <footer className="w-full border-t py-4">
-      <div className="flex flex-col md:flex-row w-full md:max-w-3/4 mx-auto justify-between items-center">
+    <footer className="w-full border-t px-4 lg:px-32 py-4">
+      <div className="flex flex-col md:flex-row w-full mx-auto justify-between items-center">
         <div className="flex flex-col items-center md:items-start gap-2 md:w-1/2 px-4">
           <a
             className="flex items-center justify-center gap-2 font-bold min-h-8 w-fit text-nowrap text-foreground hover:text-accent-foreground transition-all"
@@ -21,7 +21,7 @@ const Footer = ({
             <span className="text-lg leading-none">{title}</span>
           </a>
           {description && (
-            <p className="text-muted-foreground text-md">{description}</p>
+            <p className="text-muted-foreground text-sm">{description}</p>
           )}
         </div>
 
