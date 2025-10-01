@@ -18,18 +18,21 @@ sections:
       features:
         text: Features
         href: '#section2'
+      get-started:
+        text: Usage
+        href: '#section3'
       roadmap:
         text: Roadmap
-        href: '#section3'
+        href: '#section4'
       # examples:
       #   text: Examples
-      #   href: '#section4'
+      #   href: '#section5'
       # faq:
       #   text: FAQ
-      #   href: '#section5'
+      #   href: '#section6'
       # resources:
       #   text: Resources
-      #   href: '#section6'
+      #   href: '#section7'
 
   hero:
     type: hero
@@ -48,7 +51,7 @@ sections:
   features:
     type: cards
     title: Features
-    description: Explore the powerful features of Qupid.
+    subtitle: Explore the powerful features of Qupid.
     cards:
       - title: Fast & Easy Setup
         description: Describe your product in a few words and instantly launch your website.
@@ -69,10 +72,22 @@ sections:
         description: Free to use and modify — developed and maintained by the community.
         icon: fas fa-code-branch
 
+  get-started:
+    type: steps
+    title: Get Started in 3 Easy Steps
+    subtitle: Follow these simple steps to launch your product website quickly.
+    steps:
+      - title: Clone repository
+        description: Clone the source code from Qupid's template repository to your GitHub account or local machine.
+      - title: Create Configuration
+        description: Define your website structure and content in the configuration.yaml file.
+      - title: Build & Deploy
+        description: Generate your static site and deploy it to your preferred hosting service.
+
   roadmap:
     type: cards
     title: Roadmap
-    description: These exciting features are already on the roadmap.
+    subtitle: These exciting features are already on the roadmap.
     cards:
       - title: GitHub Integration
         description: Use Qupid's GitHub Action to streamline deployment without storing source code copy.

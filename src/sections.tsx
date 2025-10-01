@@ -7,8 +7,13 @@ import {
   HERO_SECTION_TYPE,
   type HeroSection,
 } from './configuration/types/sections/hero-section';
+import {
+  STEPS_SECTION_TYPE,
+  type StepsSection,
+} from './configuration/types/sections/steps-section';
 import Cards from './ui/sections/cards';
 import Hero from './ui/sections/hero';
+import Steps from './ui/sections/steps';
 
 function Sections({ sections }: Record<string, Section>) {
   return (
@@ -38,11 +43,24 @@ function Sections({ sections }: Record<string, Section>) {
               id={('section' + index) as string}
               key={key}
               title={cards.title}
-              description={cards.description}
+              subtitle={cards.subtitle}
               cards={cards.cards}
             />
           );
         }
+        case STEPS_SECTION_TYPE: {
+          const steps = section as StepsSection;
+          return (
+            <Steps
+              id={('section' + index) as string}
+              key={key}
+              title={steps.title}
+              subtitle={steps.subtitle}
+              steps={steps.steps}
+            />
+          );
+        }
+
         default:
           return null;
       }

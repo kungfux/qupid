@@ -1,7 +1,7 @@
 import type { CardsSection } from '@/configuration/types/sections/cards-section';
 import { Card } from '@/ui/components/card';
 
-const Cards = ({ id, title, description, cards }: CardsSection) => {
+const Cards = ({ id, title, subtitle: description, cards }: CardsSection) => {
   return (
     <section
       id={id}
