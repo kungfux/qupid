@@ -18,7 +18,7 @@ import Steps from './ui/sections/steps';
 function Sections({ sections }: Record<string, Section>) {
   return (
     sections &&
-    Object.entries(sections).map(([key, section], _index) => {
+    Object.entries(sections).map(([key, section]) => {
       const type = section.type;
 
       switch (type) {
