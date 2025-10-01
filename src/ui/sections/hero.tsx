@@ -27,15 +27,17 @@ const Hero = ({
         <div className="max-w-2xl">
           {title && <h1 className="text-5xl font-bold mb-4">{title}</h1>}
           {subtitle && (
-            <Markdown content={subtitle} className='text-xl text-muted-foreground mb-6' />
-            // <p className="text-xl text-muted-foreground mb-6">{subtitle}</p>
+            <Markdown
+              content={subtitle}
+              className="text-xl text-muted-foreground mb-6"
+            />
           )}
           {(primaryButton || secondaryButton) && (
             <div className="flex gap-4 justify-center">
               {primaryButton && (
                 <Button
                   variant={'default'}
-                  size={'lg'}
+                  size={'xl'}
                   onClick={() => {
                     window.location.href = primaryButton?.href || '#';
                   }}
@@ -46,7 +48,7 @@ const Hero = ({
               {secondaryButton && (
                 <Button
                   variant={'secondary'}
-                  size={'lg'}
+                  size={'xl'}
                   onClick={() => {
                     window.location.href = secondaryButton?.href || '#';
                   }}

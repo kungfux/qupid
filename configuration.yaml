@@ -92,7 +92,7 @@ sections:
     title: Try Now
     subtitle: Build landing page for your product within just a few minutes.
     primary-button:
-      text: Start Now
+      text: Build Now
       href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs
     secondary-button:
       text: Learn More
