@@ -34,8 +34,8 @@ const Footer = ({
           )}
         </div>
 
-        <div className="flex flex-col items-center gap-2 md:items-end md:w-1/2 px-4">
-          <div className="flex gap-4 my-4 md:my-0 flex-wrap">
+        <div className="flex flex-col items-center gap-2 mt-4 md:mt-0 md:items-end md:w-1/2 px-4">
+          <div className="flex gap-4 md:my-0 flex-wrap">
             {links &&
               Object.entries(links).map(([key, link]) => (
                 <a
