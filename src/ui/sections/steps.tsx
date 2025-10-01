@@ -29,7 +29,9 @@ const Steps = ({ id, title, subtitle, steps }: StepsSection) => {
             className={cn(
               'flex flex-col items-center text-center',
               index > 0 &&
-                'md:relative md:before:content-[""] md:before:absolute md:before:top-8 md:before:left-[calc(-50%_-_1.5rem)] md:before:w-[100%] md:before:h-0.5 md:before:bg-primary md:before:z-[-1]'
+                'md:relative md:before:content-[""] md:before:absolute md:before:top-8 md:before:-left-1/2 md:before:w-full md:before:h-0.5 md:before:bg-primary md:before:z-[-1]',
+              index < steps.length - 1 &&
+                'md:relative md:after:content-[""] md:after:absolute md:after:top-8 md:after:left-1/2 md:after:w-full md:after:h-0.5 md:after:bg-primary md:after:z-[-1]'
             )}
           >
             <div className="w-16 h-16 flex items-center justify-center rounded-full bg-primary text-primary-foreground mb-4">

@@ -1,6 +1,6 @@
 site:
   title: Qupid
-  description: Effortlessly build your product website in minutes with declarative configuration and customizable sections.
+  description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
   faviconUrl: /favicon.ico
 
 sections:
@@ -36,8 +36,8 @@ sections:
 
   hero:
     type: hero
-    title: Welcome to Qupid
-    subtitle: Effortlessly build your product website in minutes with declarative configuration and customizable sections.
+    title: Introducing Qupid
+    subtitle: Effortlessly build landing page for your product with declarative configuration and customizable sections.
     image:
       href: /hero.webp # TODO: Change to actual image
       invert-on: 'dark'
@@ -50,7 +50,7 @@ sections:
 
   features:
     type: cards
-    title: Features
+    title: Powerful Features
     subtitle: Explore the powerful features of Qupid.
     cards:
       - title: Fast & Easy Setup
@@ -59,9 +59,12 @@ sections:
       - title: Section-Based Layout
         description: Choose from flexible, modular sections to build your site with ease.
         icon: fas fa-th-large
-      - title: Fully Customizable
+      - title: Customizable
         description: Personalize your website's theme to reflect your brand and style.
         icon: fas fa-paint-brush
+      - title: Markdown Support
+        description: Write and format content easily using Markdown syntax.
+        icon: fa-brands fa-markdown
       - title: Responsive Design
         description: Optimized to look stunning on desktops, tablets, and mobile devices.
         icon: fas fa-mobile-alt
@@ -84,6 +87,17 @@ sections:
       - title: Build & Deploy
         description: Generate your static site and deploy it to your preferred hosting service.
 
+  ready-to-try:
+    type: hero
+    title: Try Now
+    subtitle: Start building your product website today with Qupid's easy-to-use configuration.
+    primary-button:
+      text: Start Now
+      href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs
+    secondary-button:
+      text: Learn More
+      href: https://github.com/kungfux/qupid/blob/main/README.md # TODO: Change to exact docs URL
+
   roadmap:
     type: cards
     title: Roadmap
@@ -101,9 +115,6 @@ sections:
       - title: Expanded Sections
         description: Access more templates and layout options for deeper customization.
         icon: fas fa-thumbs-up
-      - title: Markdown Support
-        description: Write and format content easily using Markdown syntax.
-        icon: fa-brands fa-markdown
       - title: Multi-language Support
         description: Reach a global audience with built-in support for multiple languages.
         icon: fas fa-globe
@@ -115,7 +126,7 @@ sections:
       fa:
       invert-on: 'light'
     title: Qupid
-    description: Effortlessly build your product website in minutes with declarative configuration and customizable sections.
+    description: Effortlessly build landing page for your product.
     copyright: © {year} Qupid. All rights reserved.
     links:
       github:
