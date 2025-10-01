@@ -1,21 +1,24 @@
 import type { CardsSection } from '@/configuration/types/sections/cards-section';
 import { Card } from '@/ui/components/card';
 
-const Cards = ({ id, title, subtitle: description, cards }: CardsSection) => {
+import { Markdown } from '../components/markdown';
+
+const Cards = ({ id, title, subtitle, cards }: CardsSection) => {
   return (
     <section
       id={id}
       className="flex flex-col gap-3 items-center justify-center"
     >
-      {(title || description) && (
+      {(title || subtitle) && (
         <div className="mb-8">
           {title && (
             <h2 className="text-3xl font-bold text-center mb-4">{title}</h2>
           )}
-          {description && (
-            <p className="text-lg text-muted-foreground text-center">
-              {description}
-            </p>
+          {subtitle && (
+            <Markdown
+              content={subtitle}
+              className="text-lg text-muted-foreground text-center"
+            />
           )}
         </div>
       )}

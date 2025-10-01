@@ -78,9 +78,9 @@ sections:
     subtitle: Follow these simple steps to launch your product website quickly.
     steps:
       - title: Clone repository
-        description: Clone the source code from Qupid's template repository to your GitHub account or local machine.
+        description: Clone the source code from Qupid [template repository](https://github.com/kungfux/qupid) to your GitHub account or local machine.
       - title: Create Configuration
-        description: Define your website structure and content in the configuration.yaml file.
+        description: Define your website structure and content in the `configuration.yaml` file.
       - title: Build & Deploy
         description: Generate your static site and deploy it to your preferred hosting service.
 

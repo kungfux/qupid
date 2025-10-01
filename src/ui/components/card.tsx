@@ -1,6 +1,7 @@
 import type { Card } from '@/configuration/types/sections/cards-section';
 
 import { Image } from './image';
+import { Markdown } from './markdown';
 
 export function Card({ props }: { props: Card }) {
   return (
@@ -12,7 +13,10 @@ export function Card({ props }: { props: Card }) {
       )}
       {props.title && <h2 className="text-xl font-bold">{props.title}</h2>}
       {props.description && (
-        <p className="text-muted-foreground">{props.description}</p>
+        <Markdown
+          content={props.description}
+          className="text-muted-foreground"
+        />
       )}
     </div>
   );

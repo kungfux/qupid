@@ -2,6 +2,7 @@ import type { HeroSection } from '@/configuration/types/sections/hero-section';
 import { Button } from '@/ui/components/button';
 
 import { Image } from '../components/image';
+import { Markdown } from '../components/markdown';
 
 const Hero = ({
   id,
@@ -26,7 +27,8 @@ const Hero = ({
         <div className="max-w-2xl">
           {title && <h1 className="text-5xl font-bold mb-4">{title}</h1>}
           {subtitle && (
-            <p className="text-xl text-muted-foreground mb-6">{subtitle}</p>
+            <Markdown content={subtitle} className='text-xl text-muted-foreground mb-6' />
+            // <p className="text-xl text-muted-foreground mb-6">{subtitle}</p>
           )}
           {(primaryButton || secondaryButton) && (
             <div className="flex gap-4 justify-center">

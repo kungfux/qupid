@@ -2,6 +2,8 @@ import type { FooterSection } from '@/configuration/types/sections/footer-sectio
 import { cn } from '@/lib/utils';
 import { Image } from '@/ui/components/image';
 
+import { Markdown } from '../components/markdown';
+
 const Footer = ({
   logo,
   title,
@@ -9,6 +11,10 @@ const Footer = ({
   copyright,
   links,
 }: FooterSection) => {
+  const copyrightRefined =
+    copyright?.replaceAll('{year}', new Date().getFullYear().toFixed()) ||
+    'All rights reserved.';
+
   return (
     <footer className="w-full border-t px-4 lg:px-32 py-4">
       <div className="flex flex-col md:flex-row w-full mx-auto justify-between items-center">
@@ -21,7 +27,10 @@ const Footer = ({
             <span className="text-lg leading-none">{title}</span>
           </a>
           {description && (
-            <p className="text-muted-foreground text-sm">{description}</p>
+            <Markdown
+              content={description}
+              className="text-muted-foreground text-sm text-center md:text-left"
+            />
           )}
         </div>
 
@@ -42,12 +51,10 @@ const Footer = ({
                 </a>
               ))}
           </div>
-          <p className="text-muted-foreground text-xs">
-            {copyright?.replaceAll(
-              '{year}',
-              new Date().getFullYear().toFixed()
-            ) || 'All rights reserved.'}
-          </p>
+          <Markdown
+            content={copyrightRefined}
+            className="text-muted-foreground text-xs text-center md:text-right"
+          />
         </div>
       </div>
     </footer>

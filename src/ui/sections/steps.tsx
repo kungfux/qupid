@@ -1,6 +1,8 @@
 import type { StepsSection } from '@/configuration/types/sections/steps-section';
 import { cn } from '@/lib/utils';
 
+import { Markdown } from '../components/markdown';
+
 const Steps = ({ id, title, subtitle, steps }: StepsSection) => {
   return (
     <section
@@ -13,9 +15,10 @@ const Steps = ({ id, title, subtitle, steps }: StepsSection) => {
             <h2 className="text-3xl font-bold text-center mb-4">{title}</h2>
           )}
           {subtitle && (
-            <p className="text-lg text-muted-foreground text-center">
-              {subtitle}
-            </p>
+            <Markdown
+              content={subtitle}
+              className="text-lg text-muted-foreground text-center"
+            />
           )}
         </div>
       )}
@@ -34,7 +37,10 @@ const Steps = ({ id, title, subtitle, steps }: StepsSection) => {
             </div>
             <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
             {step.description && (
-              <p className="text-muted-foreground">{step.description}</p>
+              <Markdown
+                content={step.description}
+                className="text-muted-foreground"
+              />
             )}
           </div>
         ))}
