@@ -14,16 +14,16 @@ sections:
     links:
       home:
         text: Home
-        href: '#section1'
+        href: '#hero'
       features:
         text: Features
-        href: '#section2'
+        href: '#features'
       get-started:
-        text: Usage
-        href: '#section3'
+        text: Get Started
+        href: '#get-started'
       roadmap:
         text: Roadmap
-        href: '#section4'
+        href: '#roadmap'
       # examples:
       #   text: Examples
       #   href: '#section5'
@@ -87,10 +87,10 @@ sections:
       - title: Build & Deploy
         description: Generate your static site and deploy it to your preferred hosting service.
 
-  ready-to-try:
+  try-now:
     type: hero
     title: Try Now
-    subtitle: Start building your product website today with Qupid's easy-to-use configuration.
+    subtitle: Build landing page for your product within just a few minutes.
     primary-button:
       text: Start Now
       href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs

@@ -18,7 +18,7 @@ import Steps from './ui/sections/steps';
 function Sections({ sections }: Record<string, Section>) {
   return (
     sections &&
-    Object.entries(sections).map(([key, section], index) => {
+    Object.entries(sections).map(([key, section], _index) => {
       const type = section.type;
 
       switch (type) {
@@ -26,7 +26,7 @@ function Sections({ sections }: Record<string, Section>) {
           const hero = section as HeroSection;
           return (
             <Hero
-              id={('section' + index) as string}
+              id={key}
               key={key}
               title={hero.title}
               subtitle={hero.subtitle}
@@ -40,7 +40,7 @@ function Sections({ sections }: Record<string, Section>) {
           const cards = section as CardsSection;
           return (
             <Cards
-              id={('section' + index) as string}
+              id={key}
               key={key}
               title={cards.title}
               subtitle={cards.subtitle}
@@ -52,7 +52,7 @@ function Sections({ sections }: Record<string, Section>) {
           const steps = section as StepsSection;
           return (
             <Steps
-              id={('section' + index) as string}
+              id={key}
               key={key}
               title={steps.title}
               subtitle={steps.subtitle}
