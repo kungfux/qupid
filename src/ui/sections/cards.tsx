@@ -22,9 +22,18 @@ const Cards = ({ id, title, subtitle, cards }: CardsSection) => {
           )}
         </div>
       )}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center">
         {cards?.map((card, index) => (
-          <Card key={index} props={card} />
+          <div
+            key={index}
+            className={`justify-self-center ${
+              index === cards.length - 1 && index % 3 === 0
+                ? 'lg:[grid-column:2]'
+                : ''
+            }`}
+          >
+            <Card props={card} />
+          </div>
         ))}
       </div>
     </section>

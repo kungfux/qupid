@@ -15,12 +15,12 @@ sections:
       home:
         text: Home
         href: '#hero'
-      features:
-        text: Features
-        href: '#features'
       get-started:
         text: Get Started
         href: '#get-started'
+      features:
+        text: Features
+        href: '#features'
       roadmap:
         text: Roadmap
         href: '#roadmap'
@@ -100,7 +100,7 @@ sections:
 
   roadmap:
     type: cards
-    title: Roadmap
+    title: What's next?
     subtitle: These exciting features are already on the roadmap.
     cards:
       - title: GitHub Integration
@@ -109,12 +109,15 @@ sections:
       - title: SEO Optimization
         description: Engineered with best practices to boost your search engine rankings.
         icon: fas fa-search
-      - title: Built-in Analytics
-        description: Monitor visitor behavior and site performance with integrated analytics tools.
+      - title: Analytics Integration
+        description: Monitor visitor behavior and site performance with your favorite analytics tools.
         icon: fas fa-chart-pie
       - title: Expanded Sections
-        description: Access more templates and layout options for deeper customization.
+        description: Access more layout options for deeper adoption and customization.
         icon: fas fa-thumbs-up
+      - title: Custom Components
+        description: Extend functionality with your own React components.
+        icon: fas fa-cubes
       - title: Multi-language Support
         description: Reach a global audience with built-in support for multiple languages.
         icon: fas fa-globe
