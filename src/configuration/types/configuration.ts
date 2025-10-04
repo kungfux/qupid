@@ -1,4 +1,4 @@
-import type { Section } from './section';
+import type { Section } from './sections/section';
 import type { Site } from './site';
 import type { Theme } from './theme';
 

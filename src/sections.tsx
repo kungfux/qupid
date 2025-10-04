@@ -1,17 +1,22 @@
-import type { Section } from './configuration/types/section';
 import {
   CARDS_SECTION_TYPE,
   type CardsSection,
 } from './configuration/types/sections/cards-section';
 import {
+  FAQ_SECTION_TYPE,
+  type FaqSection,
+} from './configuration/types/sections/faq-section';
+import {
   HERO_SECTION_TYPE,
   type HeroSection,
 } from './configuration/types/sections/hero-section';
+import type { Section } from './configuration/types/sections/section';
 import {
   STEPS_SECTION_TYPE,
   type StepsSection,
 } from './configuration/types/sections/steps-section';
 import Cards from './ui/sections/cards';
+import { Faq } from './ui/sections/faq';
 import Hero from './ui/sections/hero';
 import Steps from './ui/sections/steps';
 
@@ -57,6 +62,19 @@ function Sections({ sections }: Record<string, Section>) {
               title={steps.title}
               subtitle={steps.subtitle}
               steps={steps.steps}
+            />
+          );
+        }
+
+        case FAQ_SECTION_TYPE: {
+          const faq = section as FaqSection;
+          return (
+            <Faq
+              id={key}
+              key={key}
+              title={faq.title}
+              subtitle={faq.subtitle}
+              items={faq.items}
             />
           );
         }

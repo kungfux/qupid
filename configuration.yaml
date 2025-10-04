@@ -15,28 +15,28 @@ sections:
       home:
         text: Home
         href: '#hero'
-      get-started:
-        text: Get Started
-        href: '#get-started'
       features:
         text: Features
         href: '#features'
+      get-started:
+        text: Get Started
+        href: '#get-started'
       roadmap:
         text: Roadmap
         href: '#roadmap'
+      faq:
+        text: FAQ
+        href: '#faq'
       # examples:
       #   text: Examples
-      #   href: '#section5'
-      # faq:
-      #   text: FAQ
-      #   href: '#section6'
+      #   href: '#examples'
       # resources:
       #   text: Resources
-      #   href: '#section7'
+      #   href: '#resources'
 
   hero:
     type: hero
-    title: Introducing Qupid
+    title: Build Landing Pages with Qupid
     subtitle: Effortlessly build landing page for your product with declarative configuration and customizable sections.
     image:
       href: /hero.webp # TODO: Change to actual image
@@ -81,7 +81,7 @@ sections:
     subtitle: Follow these simple steps to launch your product website quickly.
     steps:
       - title: Clone repository
-        description: Clone the source code from Qupid [template repository](https://github.com/kungfux/qupid) to your GitHub account or local machine.
+        description: Clone the Qupid [template repository](https://github.com/kungfux/qupid) to your GitHub account or local machine.
       - title: Create Configuration
         description: Define your website structure and content in the `configuration.yaml` file.
       - title: Build & Deploy
@@ -97,6 +97,35 @@ sections:
     secondary-button:
       text: Learn More
       href: https://github.com/kungfux/qupid/blob/main/README.md # TODO: Change to exact docs URL
+
+  faq:
+    type: faq
+    title: Frequently Asked Questions
+    subtitle: Answers to common questions about Qupid.
+    items:
+      - question: What is Qupid?
+        answer: Qupid is an open-source tool that allows you to easily create and deploy landing pages for your products using a simple configuration file.
+
+      - question: What does Qupid mean?
+        answer: Qupid is a playful take on Cupid, the Roman god of love, symbolizing the idea of connecting products with their audience through beautiful landing pages. It also hints at words "quick page deploy" reflecting the tool's ease of use and speed in creating websites.
+
+      - question: How does Qupid work?
+        answer: Qupid uses a declarative approach where you define your website's structure and content in a YAML configuration file. It then generates a static site based on your configuration, which you can host anywhere.
+
+      - question: Do I need to know coding to use Qupid?
+        answer: No coding skills are required. You can define your website structure and content using a straightforward YAML configuration file.
+
+      - question: What is YAML?
+        answer: YAML (YAML Ain't Markup Language) is a human-readable data serialization format commonly used for configuration files. It is easy to read and write, making it ideal for defining website structures. Read more about YAML [here](https://yaml.org/).
+
+      - question: Can I customize the design of my website?
+        answer: Yes! Qupid offers customizable themes and section-based layouts to help you create a website that reflects your brand.
+
+      - question: Is Qupid free to use?
+        answer: Yes, Qupid is completely free and open-source. You can use it, modify it, and contribute to its development.
+
+      - question: Where can I host my Qupid website?
+        answer: You can host your Qupid-generated static site on any static site hosting service. Popular options include GitHub Pages, Netlify, and Vercel.
 
   roadmap:
     type: cards
@@ -143,7 +172,7 @@ sections:
         href: https://kungfux.github.io
 
 theme:
-  # Generate your own theme by https://tweakcn.com/
+  # Generate your own theme by https://tweakcn.com/ or use https://ui.shadcn.com/themes
   colors:
     background: 'oklch(1.0000 0 0)'
     foreground: 'oklch(0.1884 0.0128 248.5103)'

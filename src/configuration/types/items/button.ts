@@ -1,4 +1,4 @@
-export interface ButtonProps {
+export interface Button {
   text: string;
   href: string;
 }

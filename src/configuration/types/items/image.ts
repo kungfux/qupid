@@ -5,7 +5,7 @@ export const ImageInvert = {
 
 export type ImageInvert = (typeof ImageInvert)[keyof typeof ImageInvert];
 
-export interface ImageProps {
+export interface Image {
   href?: string;
   fa?: string;
   'invert-on'?: ImageInvert;

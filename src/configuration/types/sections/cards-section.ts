@@ -1,4 +1,4 @@
-import type { RepeatableSection } from '../repeatable-section';
+import type { RepeatableSection } from './repeatable-section';
 
 export const CARDS_SECTION_TYPE = 'cards' as const;
 

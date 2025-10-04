@@ -1,4 +1,4 @@
-import type { RepeatableSection } from '../repeatable-section';
+import type { RepeatableSection } from './repeatable-section';
 
 export const STEPS_SECTION_TYPE = 'steps' as const;
 

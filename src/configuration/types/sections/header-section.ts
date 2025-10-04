@@ -1,12 +1,12 @@
-import type { ImageProps } from '../image-props';
-import type { LinkProps } from '../link-props';
-import type { Section } from '../section';
+import type { Image } from '../items/image';
+import type { Link } from '../items/link';
+import type { Section } from './section';
 
 export const HEADER_SECTION_TYPE = 'header' as const;
 
 export interface HeaderSection extends Section {
   type?: typeof HEADER_SECTION_TYPE;
-  logo?: ImageProps;
+  logo?: Image;
   title?: string;
-  links?: Record<string, LinkProps>;
+  links?: Record<string, Link>;
 }

@@ -1,14 +1,11 @@
-import {
-  ImageInvert,
-  type ImageProps,
-} from '@/configuration/types/image-props';
+import { type Image, ImageInvert } from '@/configuration/types/items/image';
 import { cn } from '@/lib/utils';
 
 export function Image({
   props,
   className,
 }: {
-  props?: ImageProps;
+  props?: Image;
   className?: string;
 }) {
   const invert =
