@@ -4,13 +4,13 @@ import { Image } from '@/ui/components/image';
 
 import { Markdown } from '../components/markdown';
 
-const Footer = ({
+export default function Footer({
   logo,
   title,
   description,
   copyright,
   links,
-}: FooterSection) => {
+}: FooterSection) {
   const copyrightRefined =
     copyright?.replaceAll('{year}', new Date().getFullYear().toFixed()) ||
     'All rights reserved.';
@@ -59,6 +59,4 @@ const Footer = ({
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

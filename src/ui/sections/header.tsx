@@ -6,7 +6,7 @@ import { ThemeToggle } from '@/ui/components/theme-toggle';
 import { MenuIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-const Header = ({ logo, title, links }: HeaderSection) => {
+export default function Header({ logo, title, links }: HeaderSection) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
@@ -92,6 +92,4 @@ const Header = ({ logo, title, links }: HeaderSection) => {
       <ThemeToggle className="ml-4" />
     </header>
   );
-};
-
-export default Header;
+}

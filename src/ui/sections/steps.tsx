@@ -2,26 +2,15 @@ import type { StepsSection } from '@/configuration/types/sections/steps-section'
 import { cn } from '@/lib/utils';
 
 import { Markdown } from '../components/markdown';
+import { SectionTitle } from '../components/section-title';
 
-const Steps = ({ id, title, subtitle, steps }: StepsSection) => {
+export default function Steps({ id, title, subtitle, steps }: StepsSection) {
   return (
     <section
       id={id}
       className="flex flex-col gap-3 items-center justify-center"
     >
-      {(title || subtitle) && (
-        <div className="mb-8">
-          {title && (
-            <h2 className="text-3xl font-bold text-center mb-4">{title}</h2>
-          )}
-          {subtitle && (
-            <Markdown
-              content={subtitle}
-              className="text-lg text-muted-foreground text-center"
-            />
-          )}
-        </div>
-      )}
+      <SectionTitle title={title} subtitle={subtitle} />
       <div className="flex flex-col md:flex-row gap-8">
         {steps?.map((step, index) => (
           <div
@@ -49,6 +38,4 @@ const Steps = ({ id, title, subtitle, steps }: StepsSection) => {
       </div>
     </section>
   );
-};
-
-export default Steps;
+}

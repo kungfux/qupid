@@ -16,11 +16,11 @@ import {
   type StepsSection,
 } from './configuration/types/sections/steps-section';
 import Cards from './ui/sections/cards';
-import { Faq } from './ui/sections/faq';
+import Faq from './ui/sections/faq';
 import Hero from './ui/sections/hero';
 import Steps from './ui/sections/steps';
 
-function Sections({ sections }: Record<string, Section>) {
+export default function Sections({ sections }: Record<string, Section>) {
   return (
     sections &&
     Object.entries(sections).map(([key, section]) => {
@@ -85,5 +85,3 @@ function Sections({ sections }: Record<string, Section>) {
     })
   );
 }
-
-export default Sections;

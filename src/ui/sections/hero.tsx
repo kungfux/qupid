@@ -4,14 +4,14 @@ import { Button } from '@/ui/components/button';
 import { Image } from '../components/image';
 import { Markdown } from '../components/markdown';
 
-const Hero = ({
+export default function Hero({
   id,
   title,
   subtitle,
   image,
   ['primary-button']: primaryButton,
   ['secondary-button']: secondaryButton,
-}: HeroSection) => {
+}: HeroSection) {
   return (
     <section
       id={id}
@@ -62,6 +62,4 @@ const Hero = ({
       )}
     </section>
   );
-};
-
-export default Hero;
+}
