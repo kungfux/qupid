@@ -9,7 +9,7 @@ sections:
     logo:
       href: /favicon-24x24.png
       fa:
-      invert-on: 'light'
+      invert-on: light
     title: Qupid
     links:
       home:
@@ -27,9 +27,6 @@ sections:
       faq:
         text: FAQ
         href: '#faq'
-      # examples:
-      #   text: Examples
-      #   href: '#examples'
       # resources:
       #   text: Resources
       #   href: '#resources'
@@ -39,14 +36,14 @@ sections:
     title: Build Landing Pages with Qupid
     subtitle: Effortlessly build landing page for your product with declarative configuration and customizable sections.
     image:
-      href: /hero.webp # TODO: Change to actual image
-      invert-on: 'dark'
+      href: /hero.webp
+      invert-on: dark
     primary-button:
       text: Get Started
       href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs
     secondary-button:
       text: Learn More
-      href: https://github.com/kungfux/qupid/blob/main/README.md # TODO: Change to exact docs URL
+      href: https://github.com/kungfux/qupid/blob/main/README.md
 
   features:
     type: cards
@@ -96,7 +93,7 @@ sections:
       href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs
     secondary-button:
       text: Learn More
-      href: https://github.com/kungfux/qupid/blob/main/README.md # TODO: Change to exact docs URL
+      href: https://github.com/kungfux/qupid/blob/main/README.md
 
   faq:
     type: faq
@@ -107,7 +104,7 @@ sections:
         answer: Qupid is an open-source tool that allows you to easily create and deploy landing pages for your products using a simple configuration file.
 
       - question: What does Qupid mean?
-        answer: Qupid is a playful take on Cupid, the Roman god of love, symbolizing the idea of connecting products with their audience through beautiful landing pages. It also hints at words "quick page deploy" reflecting the tool's ease of use and speed in creating websites.
+        answer: Qupid is a playful take on Cupid, the Roman god of love, symbolizing the idea of connecting products with their audience through beautiful landing pages. It also hints at words "quick page designer" reflecting the tool's ease of use and speed in creating websites.
 
       - question: How does Qupid work?
         answer: Qupid uses a declarative approach where you define your website's structure and content in a YAML configuration file. It then generates a static site based on your configuration, which you can host anywhere.
@@ -135,6 +132,18 @@ sections:
           - Lists and more
 
           Read more about Markdown [here](https://www.markdownguide.org/).
+
+      - question: What is Font Awesome?
+        answer: |+
+          Font Awesome is a popular icon library that provides a wide range of scalable vector icons that can be easily customized with CSS. Qupid integrates Font Awesome to enhance the visual appeal of your website.
+
+          You can use Font Awesome icons in various sections, such as:
+          - Feature cards
+          - Roadmap items
+          - Social media links in the footer
+          - And more
+
+          Read more about Font Awesome [here](https://fontawesome.com/).
 
       - question: Can I customize the design of my website?
         answer: Yes! Qupid offers customizable themes and section-based layouts to help you create a website that reflects your brand.
@@ -180,7 +189,7 @@ sections:
     logo:
       href: /favicon-24x24.png
       fa:
-      invert-on: 'light'
+      invert-on: light
     title: Qupid
     description: Effortlessly build landing page for your product.
     copyright: © {year} Qupid. All rights reserved.

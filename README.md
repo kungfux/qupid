@@ -10,11 +10,11 @@ Effortlessly build landing page for your product with declarative configuration 
 
 \*\*\*
 
-All you need is to choose what sections do you need and specify the content like titles, subtitles, pictures in a single YAML configuration file like the following.
+Qupid is a React project that is constructed from your configuration definition where you describe what sections of the website you need and in which order. Then, your static website is being generated that you can publish.
 
 \*\*\*
 
-Qupid is a React project that is constructed from your configuration definition where you describe what sections of the website you need and in which order. Then, your static website is being generated that you can publish.
+All you need is to choose what sections do you need and specify the content like titles, subtitles, pictures in a single YAML configuration file like below.
 
 </div>
 
@@ -49,6 +49,8 @@ sections:
   - 🎨 [Theme block](#-theme-block)
   - ⚓ [Section anchors](#-section-anchors)
   - Ⓜ️ [Markdown support](#ⓜ️-markdown-support)
+  - 🔣 [Font Awesome support](#-font-awesome-support)
+  - 🖼️ [Images and light/dark themes](#️-images-and-lightdark-themes)
 - 🤝 [Feedback and Contributions](#-feedback-and-contributions)
 - 📃 [License](#-license)
 
@@ -189,6 +191,32 @@ sections:
           - [Links](https://example.com)
           - `Inline code`
           - Lists and more
+```
+
+### 🔣 Font Awesome support
+
+Image settings like `image`, `logo`, `icon` support [Font Awesome](https://fontawesome.com/icons).
+
+```yml
+sections:
+  header:
+    type: header
+    logo:
+      href: # Omit image path for Font Awesome icon
+      fa: fas fa-rocket
+```
+
+### 🖼️ Images and light/dark themes
+
+To make images adapt to light/dark themes, you can specify `invert-on` setting with either `light` or `dark` value. The image will be inverted when the specified theme is active.
+
+```yml
+sections:
+  hero:
+    type: hero
+    image:
+      href: /hero-light.png
+      invert-on: dark
 ```
 
 ## 🤝 Feedback and Contributions
