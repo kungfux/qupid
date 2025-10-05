@@ -8,8 +8,8 @@ export default function Footer({
   logo,
   title,
   description,
-  copyright,
   links,
+  copyright,
 }: FooterSection) {
   const copyrightRefined =
     copyright?.replaceAll('{year}', new Date().getFullYear().toFixed()) ||
@@ -23,7 +23,7 @@ export default function Footer({
             className="flex items-center justify-center gap-2 font-bold min-h-8 w-fit text-nowrap text-foreground hover:text-accent-foreground transition-all"
             href="/"
           >
-            <Image props={logo} />
+            {logo && <Image image={logo} />}
             <span className="text-lg leading-none">{title}</span>
           </a>
           {description && (

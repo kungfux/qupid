@@ -1,23 +1,23 @@
 import { type Image, ImageInvert } from '@/configuration/types/items/image';
 import { cn } from '@/lib/utils';
 
-export function Image({
-  props,
-  className,
-}: {
-  props?: Image;
+interface ImageProps {
+  image: Image;
   className?: string;
-}) {
+}
+
+export function Image({ image, className }: ImageProps) {
+  const { href, fa, 'invert-on': invertOn } = image;
   const invert =
-    props?.['invert-on'] === ImageInvert.LIGHT
+    invertOn === ImageInvert.LIGHT
       ? 'invert dark:invert-0'
-      : props?.['invert-on'] === ImageInvert.DARK
+      : invertOn === ImageInvert.DARK
         ? 'dark:invert invert-0'
         : '';
 
-  return props && props?.href ? (
-    <img src={props.href} className={cn(className, invert)} />
+  return href ? (
+    <img src={href} className={cn(className, invert)} />
   ) : (
-    <i className={cn(props?.fa, invert, className)}></i>
+    <i className={cn(fa, invert, className)}></i>
   );
 }

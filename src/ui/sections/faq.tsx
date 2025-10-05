@@ -9,12 +9,12 @@ import {
 import { Markdown } from '../components/markdown';
 import { SectionTitle } from '../components/section-title';
 
-export default function Faq({ id, title, subtitle, items }: FaqSection) {
+export default function Faq(props: FaqSection) {
   return (
-    <section id={id}>
-      <SectionTitle title={title} subtitle={subtitle} />
+    <section id={props.id}>
+      <SectionTitle title={props.title} subtitle={props.subtitle} />
       <Accordion type="single" collapsible>
-        {items?.map((item, index) => (
+        {props.items?.map((item, index) => (
           <AccordionItem key={index} value={`item-${index}`}>
             <AccordionTrigger className="cursor-pointer">
               <Markdown content={item.question || ''}></Markdown>

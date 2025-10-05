@@ -1,12 +1,11 @@
 import ReactMarkdown from 'react-markdown';
 
-export function Markdown({
-  content,
-  className,
-}: {
+interface MarkdownProps {
   content: string;
   className?: string;
-}) {
+}
+
+export function Markdown({ content, className }: MarkdownProps) {
   return (
     <ReactMarkdown
       components={{

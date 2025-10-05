@@ -20,7 +20,7 @@ export default function Cards({ id, title, subtitle, cards }: CardsSection) {
                 : ''
             }`}
           >
-            <Card props={card} />
+            <Card {...card} />
           </div>
         ))}
       </div>

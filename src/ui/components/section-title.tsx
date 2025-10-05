@@ -1,12 +1,11 @@
 import { Markdown } from './markdown';
 
-export function SectionTitle({
-  title,
-  subtitle,
-}: {
+interface SectionTitleProps {
   title?: string;
   subtitle?: string;
-}) {
+}
+
+export function SectionTitle({ title, subtitle }: SectionTitleProps) {
   return title || subtitle ? (
     <div className="mb-8 text-center">
       {title && (

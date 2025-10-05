@@ -9,8 +9,8 @@ export default function Hero({
   title,
   subtitle,
   image,
-  ['primary-button']: primaryButton,
-  ['secondary-button']: secondaryButton,
+  'primary-button': primaryButton,
+  'secondary-button': secondaryButton,
 }: HeroSection) {
   return (
     <section
@@ -20,7 +20,7 @@ export default function Hero({
       {image && image.href && (
         <div className="relative w-3/4 lg:w-auto h-auto rounded-lg">
           <div className="absolute inset-0 rounded-lg ring-2 blur-md" />
-          <Image props={image} className="relative z-10 rounded-lg" />
+          <Image image={image} className="relative z-10 rounded-lg" />
         </div>
       )}
       {(title || subtitle) && (
@@ -39,7 +39,7 @@ export default function Hero({
                   variant={'default'}
                   size={'xl'}
                   onClick={() => {
-                    window.location.href = primaryButton?.href || '#';
+                    window.location.href = primaryButton.href || '#';
                   }}
                 >
                   {primaryButton?.text}
