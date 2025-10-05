@@ -9,7 +9,9 @@ export function SectionTitle({
 }) {
   return title || subtitle ? (
     <div className="mb-8 text-center">
-      {title && <h2 className="text-3xl font-bold mb-4">{title}</h2>}
+      {title && (
+        <Markdown content={title} className="text-3xl font-bold mb-4" />
+      )}
       {subtitle && (
         <Markdown
           content={subtitle}

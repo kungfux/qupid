@@ -2,41 +2,55 @@
 
 <div align="center">
 
-<img src="https://github.com/kungfux/qupid/blob/main/public/logo.png" alt="Qupid logo" title="Qupid" height="256">
+<img src="https://github.com/kungfux/qupid/blob/main/public/logo.png" alt="Qupid logo" title="Qupid" height="96">
 
 # Qupid
 
 Effortlessly build landing page for your product with declarative configuration and customizable sections. Qupid is made to prepare and build the landing page quickly.
 
-Qupid is a React project that is constructed from your configuration definition where you describe what sections of the website you need and in which order. Then, your static website is being generated that you can publish.
+\*\*\*
 
 All you need is to choose what sections do you need and specify the content like titles, subtitles, pictures in a single YAML configuration file like the following.
+
+\*\*\*
+
+Qupid is a React project that is constructed from your configuration definition where you describe what sections of the website you need and in which order. Then, your static website is being generated that you can publish.
 
 </div>
 
 ```yml
 site:
   title: Qupid
-  description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
+  description: >
+    Effortlessly build landing page for your product
+    with declarative configuration and customizable sections.
   faviconUrl: /favicon.ico
 
 sections:
-  header: ...
-  hero: ...
-  features: ...
-  footer: ...
+  header:
+    type: header
+  hero:
+    type: hero
+  features:
+    type: features
+  footer:
+    type: footer
 ```
 
 ## 📃 Table of contents
 
-- [✅ Features](#-features)
-  - [🥇 Sections](#-sections)
-  - [🥈 Built-in capabilities](#-built-in-capabilities)
-- [🚀 How to Use](#️-how-to-use)
-- [🛠️ Configuration](#-configuration)
-  - [⚓ Section anchors](#-section-anchors)
-- [🤝 Feedback and Contributions](#-feedback-and-contributions)
-- [📃 License](#-license)
+- ✅ [Features](#-features)
+  - 🥇 [Sections](#-sections)
+  - 🥈 [Built-in capabilities](#-built-in-capabilities)
+- 🚀 [How to Use](#️-how-to-use)
+- 🛠️ [Configuration](#-configuration)
+  - 🕸️ [Site block](#-site-block)
+  - 🧱 [Sections block](#-sections-block)
+  - 🎨 [Theme block](#-theme-block)
+  - ⚓ [Section anchors](#-section-anchors)
+  - Ⓜ️ [Markdown support](#ⓜ️-markdown-support)
+- 🤝 [Feedback and Contributions](#-feedback-and-contributions)
+- 📃 [License](#-license)
 
 ## ✅ Features
 
@@ -65,6 +79,9 @@ sections:
 | steps  | `<section>`  | Title                                             |
 |        |              | Subtitle                                          |
 |        |              | Steps (numbered icons with title and description) |
+| faq    | `<section>`  | Title                                             |
+|        |              | Subtitle                                          |
+|        |              | Questions with answers                            |
 
 ### 🥈 Built-in capabilities
 
@@ -77,11 +94,68 @@ sections:
 
 ## 🚀 How to Use
 
+TODO: Complete 'How to Use' section.
+
 ## 🛠️ Configuration
+
+Configuration that describes the structure and the content of the website to be generated should be defined in the `configuration.yaml` file in the root of the project. There are 3 main configuration blocks: `site`, `sections`, and optinally `theme`.
+
+### 🕸️ Site block
+
+`Site` block is used to define site's title, description, favicon, and SEO-related settings.
+
+```yml
+site:
+  title: Qupid
+  description: >
+    Effortlessly build landing page for your product
+    with declarative configuration and customizable sections.
+  faviconUrl: /favicon.ico
+```
+
+### 🧱 Sections block
+
+Use `sections` block to define which sections should display and in which order. Each section has it's own configuration entries.
+
+```yml
+sections:
+  header:
+    type: header
+  hero:
+    type: hero
+  features:
+    type: features
+  footer:
+    type: footer
+```
+
+### 🎨 Theme block
+
+`Theme` block can be used to override the default theme including colors and fonts.
+
+```yml
+theme:
+  colors:
+    background: 'oklch(1.0000 0 0)'
+    foreground: 'oklch(0.1884 0.0128 248.5103)'
+    ...
+    font-sans: 'Open Sans, sans-serif'
+    font-serif: 'Georgia, serif'
+    font-mono: 'Menlo, monospace'
+    dark:
+      background: 'oklch(0 0 0)'
+      foreground: 'oklch(0.9328 0.0025 228.7857)'
+      ...
+      font-sans: 'Open Sans, sans-serif'
+      font-serif: 'Georgia, serif'
+      font-mono: 'Menlo, monospace'
+```
+
+The easiest way to customize a theme is to use online tools like https://tweakcn.com/ or https://ui.shadcn.com/themes to generate all necessary keys and values.
 
 ### ⚓ Section anchors
 
-Section to render is being identified from the section type e.g. `type: hero` as in the example below while section key `hero1` is converted into section's `id` that can be used in anchor links. Let's say you want to add a header links poiting to the section.
+Section to render is identified from the section type e.g. `type: hero` as in the example below while section key `hero1` is converted into section's `id` that can be used in anchor links. Let's say you want to add a header links poiting to a section. Then, the configuration may looks like the following.
 
 ```yml
 sections:
@@ -96,14 +170,33 @@ sections:
     type: hero
 ```
 
+### Ⓜ️ Markdown support
+
+Configuration settings under `sections` block that expect the text to display as a value (e.g. `title`, `subtitle`, `description`, `copyright`, `question`, `answer`), support [markdown](https://www.markdownguide.org/) format. This is useful to make the text bold, or add a link instead of a text.
+
+```yml
+sections:
+  faq:
+    type: faq
+    title: Frequently Asked Questions
+    subtitle: '**Answers** to common questions.'
+    items:
+      - question: '*Can I use Markdown with Qupid?*'
+        answer: >
+          Yes! You can use Markdown for:
+          - **Bold text**
+          - _Italic text_
+          - [Links](https://example.com)
+          - `Inline code`
+          - Lists and more
+```
+
 ## 🤝 Feedback and Contributions
+
+Feel free to contribute by reporting issues, suggesting features, or submitting pull requests on the [GitHub repository](https://github.com/kungfux/qupid).
 
 ## 📃 License
 
 The project is free to use and licensed under [MIT License](LICENSE).
 
 [🔝 Back to top](#top)
-
-```
-
-```

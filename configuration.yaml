@@ -112,11 +112,29 @@ sections:
       - question: How does Qupid work?
         answer: Qupid uses a declarative approach where you define your website's structure and content in a YAML configuration file. It then generates a static site based on your configuration, which you can host anywhere.
 
+      - question: Who is Qupid for?
+        answer: Qupid is perfect for startups, developers who build small projects like apps, tools, or libraries, and anyone looking to create a landing page quickly without the need for extensive coding knowledge.
+
+      - question: What technologies does Qupid use?
+        answer: Qupid is built with modern web technologies including React, Vite, Shadcn/UI, and Tailwind CSS, ensuring a responsive and visually appealing design.
+
       - question: Do I need to know coding to use Qupid?
         answer: No coding skills are required. You can define your website structure and content using a straightforward YAML configuration file.
 
       - question: What is YAML?
         answer: YAML (YAML Ain't Markup Language) is a human-readable data serialization format commonly used for configuration files. It is easy to read and write, making it ideal for defining website structures. Read more about YAML [here](https://yaml.org/).
+
+      - question: What is Markdown?
+        answer: |+
+          You can write and format your content using Markdown syntax, which is simple and widely used for creating formatted text.
+          Qupid supports Markdown in various sections, allowing you to use Markdown for:
+          - **Bold text**
+          - _Italic text_
+          - [Links](https://example.com)
+          - `Inline code`
+          - Lists and more
+
+          Read more about Markdown [here](https://www.markdownguide.org/).
 
       - question: Can I customize the design of my website?
         answer: Yes! Qupid offers customizable themes and section-based layouts to help you create a website that reflects your brand.
@@ -126,6 +144,12 @@ sections:
 
       - question: Where can I host my Qupid website?
         answer: You can host your Qupid-generated static site on any static site hosting service. Popular options include GitHub Pages, Netlify, and Vercel.
+
+      - question: Can I use my own domain name?
+        answer: Yes, you can use your own custom domain name with your Qupid website. Most hosting services provide instructions on how to set up a custom domain.
+
+      - question: How can I contribute to Qupid?
+        answer: Contributions are welcome! You can contribute by reporting issues, suggesting features, or submitting pull requests on the [GitHub repository](https://github.com/kungfux/qupid).
 
   roadmap:
     type: cards
@@ -172,7 +196,6 @@ sections:
         href: https://kungfux.github.io
 
 theme:
-  # Generate your own theme by https://tweakcn.com/ or use https://ui.shadcn.com/themes
   colors:
     background: 'oklch(1.0000 0 0)'
     foreground: 'oklch(0.1884 0.0128 248.5103)'
@@ -206,9 +229,6 @@ theme:
     sidebar-accent-foreground: 'oklch(0.6723 0.1606 244.9955)'
     sidebar-border: 'oklch(0.9271 0.0101 238.5177)'
     sidebar-ring: 'oklch(0.6818 0.1584 243.3540)'
-    # font-sans: 'Open Sans, sans-serif'
-    # font-serif: 'Georgia, serif'
-    # font-mono: 'Menlo, monospace'
     radius: '1.3rem'
     shadow-2xs: '0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00)'
     shadow-xs: '0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00)'
@@ -253,9 +273,6 @@ theme:
       sidebar-accent-foreground: 'oklch(0.6692 0.1607 245.0110)'
       sidebar-border: 'oklch(0.3795 0.0220 240.5943)'
       sidebar-ring: 'oklch(0.6818 0.1584 243.3540)'
-      # font-sans: 'Open Sans, sans-serif'
-      # font-serif: 'Georgia, serif'
-      # font-mono: 'Menlo, monospace'
       radius: '1.3rem'
       shadow-2xs: '0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00)'
       shadow-xs: '0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00)'
