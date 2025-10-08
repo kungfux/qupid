@@ -56,13 +56,9 @@ const preview: Preview = {
       const isDualMode = context.globals.dualMode === 'on';
 
       return isDualMode ? (
-        <DualThemeWrapper>
-          <Story />
-        </DualThemeWrapper>
+        <DualThemeWrapper>{Story(context.args, context)}</DualThemeWrapper>
       ) : (
-        <div className={theme}>
-          <Story />
-        </div>
+        <div className={theme}>{Story(context.args, context)}</div>
       );
     },
   ],
