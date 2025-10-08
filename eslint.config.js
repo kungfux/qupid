@@ -15,11 +15,8 @@ export default defineConfig([
       tseslint.configs.recommended,
       reactHooks.configs['recommended-latest'],
       reactRefresh.configs.vite,
-      storybook.configs.recommended,
+      storybook.configs['flat/recommended'],
     ],
-    rules: {
-      'react-refresh/only-export-components': 'off',
-    },
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,

@@ -1,4 +1,4 @@
-import type { Preview } from '@storybook/react-vite';
+import type { Preview, StoryContext, StoryFn } from '@storybook/react-vite';
 
 import '../src/index.css';
 import { DualThemeWrapper } from './dual-theme-wrapper';
@@ -43,7 +43,7 @@ export const argTypes = {
 
 const preview: Preview = {
   decorators: [
-    (Story: any, context: any) => {
+    (Story: StoryFn, context: StoryContext) => {
       const prefferedTheme = window.matchMedia('(prefers-color-scheme: dark)')
         .matches
         ? 'dark'
