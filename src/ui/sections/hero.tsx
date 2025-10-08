@@ -15,17 +15,26 @@ export default function Hero({
   return (
     <section
       id={id}
-      className="flex flex-col lg:flex-row gap-16 text-center items-center justify-center"
+      className="flex flex-col lg:flex-row gap-16 text-center items-center justify-center bg-background text-foreground py-4"
     >
       {image && image.href && (
         <div className="relative w-3/4 lg:w-auto h-auto rounded-lg">
           <div className="absolute inset-0 rounded-lg ring-2 blur-md" />
-          <Image image={image} className="relative z-10 rounded-lg" />
+          <Image
+            image={image}
+            className="relative z-10 rounded-lg"
+            alt="hero"
+          />
         </div>
       )}
       {(title || subtitle) && (
         <div className="max-w-2xl">
-          {title && <h1 className="text-5xl font-bold mb-4">{title}</h1>}
+          {title && (
+            <Markdown
+              content={`## ${title}`}
+              className="text-5xl font-bold mb-4"
+            />
+          )}
           {subtitle && (
             <Markdown
               content={subtitle}

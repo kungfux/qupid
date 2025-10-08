@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite';
 
+import { info } from './log';
 import type { Theme } from './src/configuration/types/theme';
 
 export default function applyTheme({ theme }: { theme: Theme }): Plugin {
@@ -21,8 +22,8 @@ export default function applyTheme({ theme }: { theme: Theme }): Plugin {
           .map(([key, value]) => `  --${key}: ${value};`)
           .join('\n');
 
-        console.log('🌈 Applying theme colors (light):\n', lightVariables);
-        console.log('🌑 Applying theme colors (dark):\n', darkVariables);
+        info('🌈 Applying theme colors (light):\n', lightVariables);
+        info('🌑 Applying theme colors (dark):\n', darkVariables);
 
         const themeCss = `:root {\n${lightVariables}\n}\n\n.dark {\n${darkVariables}\n}\n`;
 

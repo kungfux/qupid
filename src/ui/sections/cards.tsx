@@ -7,7 +7,7 @@ export default function Cards({ id, title, subtitle, cards }: CardsSection) {
   return (
     <section
       id={id}
-      className="flex flex-col gap-3 items-center justify-center"
+      className="flex flex-col gap-3 items-center justify-center bg-background text-foreground py-4"
     >
       <SectionTitle title={title} subtitle={subtitle} />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center">

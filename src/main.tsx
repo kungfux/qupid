@@ -1,5 +1,3 @@
-import '@fortawesome/fontawesome-free/css/all.min.css';
-import '@fortawesome/fontawesome-free/css/brands.min.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 

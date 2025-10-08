@@ -1,6 +1,7 @@
 import fs from 'fs';
 import { load as loadYaml } from 'js-yaml';
 
+import { info } from '../../log';
 import type { Configuration } from './types/configuration';
 
 class ConfigurationManager {
@@ -11,16 +12,18 @@ class ConfigurationManager {
     '⚠️ No user configuration found, using the default one...';
 
   getConfiguration(): Configuration {
-    if (this.readFromAction()) {
-      console.log(this.format(this.messageUseConfiguration, 'action input...'));
-      return this.readFromAction() as Configuration;
+    const actionConfig = this.readFromAction();
+    if (actionConfig) {
+      info(this.format(this.messageUseConfiguration, 'action input...'));
+      info('🛠️ Configuration:', actionConfig);
+      return actionConfig as Configuration;
     }
 
-    if (this.loadFromYaml()) {
-      console.log(
-        this.format(this.messageUseConfiguration, this.configurationFile)
-      );
-      return this.loadFromYaml() as Configuration;
+    const fileConfig = this.loadFromYaml();
+    if (fileConfig) {
+      info(this.format(this.messageUseConfiguration, this.configurationFile));
+      info('🛠️ Configuration:', fileConfig);
+      return fileConfig as Configuration;
     }
 
     throw new Error(this.messageNoConfiguration);

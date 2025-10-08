@@ -6,6 +6,8 @@ import { ThemeToggle } from '@/ui/components/theme-toggle';
 import { MenuIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
+import { Markdown } from '../components/markdown';
+
 export default function Header({ logo, title, links }: HeaderSection) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isOverflowing, setIsOverflowing] = useState(false);
@@ -30,11 +32,11 @@ export default function Header({ logo, title, links }: HeaderSection) {
   }, []);
 
   return (
-    <header className="sticky top-0 min-h-12 w-full shadow-xs border-b flex items-center justify-between px-4 lg:px-32 py-4 z-50 bg-background text-foreground">
+    <header className="sticky flex top-0 min-h-12 w-full shadow-xs border-b items-center justify-between px-4 lg:px-32 py-4 z-50 bg-background text-foreground">
       {isOverflowing && (
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger className="p-2">
-            <MenuIcon className="h-5 w-5" />
+            <MenuIcon className="h-5 w-5" aria-label="Menu" />
           </SheetTrigger>
           <SheetContent side="left">
             <div className="flex flex-col gap-3 px-6 py-6">
@@ -54,19 +56,19 @@ export default function Header({ logo, title, links }: HeaderSection) {
         </Sheet>
       )}
 
-      {(logo || title) && (
-        <a
-          href="/"
-          className="inline-flex whitespace-nowrap items-center justify-center gap-2 text-sm min-h-8 hover:text-accent-foreground transition-all"
-        >
-          {logo && <Image image={logo} />}
-          {title && (
-            <h1 className="font-bold whitespace-nowrap text-lg leading-none">
-              {title}
-            </h1>
-          )}
-        </a>
-      )}
+      <a
+        href="/"
+        className="flex items-center justify-center gap-2 text-sm min-h-8 min-w-0 hover:text-accent-foreground transition-all"
+        aria-label="Home"
+      >
+        {logo && <Image image={logo} alt="logo" />}
+        {title && (
+          <Markdown
+            content={`# ${title}`}
+            className="font-bold overflow-hidden text-ellipsis whitespace-nowrap text-lg leading-none"
+          />
+        )}
+      </a>
 
       {links && (
         <div

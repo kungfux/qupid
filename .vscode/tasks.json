@@ -18,6 +18,13 @@
       "problemMatcher": [],
       "label": "npm: lint",
       "detail": "eslint ."
+    },
+    {
+      "type": "npm",
+      "script": "storybook",
+      "problemMatcher": [],
+      "label": "npm: storybook",
+      "detail": "storybook dev -p 6006"
     }
   ]
 }

@@ -1,5 +1,4 @@
 import type { FooterSection } from '@/configuration/types/sections/footer-section';
-import { cn } from '@/lib/utils';
 import { Image } from '@/ui/components/image';
 
 import { Markdown } from '../components/markdown';
@@ -16,15 +15,20 @@ export default function Footer({
     'All rights reserved.';
 
   return (
-    <footer className="w-full border-t px-4 lg:px-32 py-4">
+    <footer className="w-full border-t px-4 lg:px-32 py-4 bg-background text-foreground">
       <div className="flex flex-col md:flex-row w-full mx-auto justify-between items-center">
-        <div className="flex flex-col items-center md:items-start gap-2 md:w-1/2 px-4">
+        <div className="flex flex-col items-center md:items-start gap-2 md:w-1/2 px-4 max-w-full">
           <a
-            className="flex items-center justify-center gap-2 font-bold min-h-8 w-fit text-nowrap text-foreground hover:text-accent-foreground transition-all"
+            className="flex items-center justify-center gap-2 font-bold min-h-8 max-w-full text-foreground hover:text-accent-foreground transition-all"
             href="/"
           >
-            {logo && <Image image={logo} />}
-            <span className="text-lg leading-none">{title}</span>
+            {logo && <Image image={logo} alt="logo" />}
+            {title && (
+              <Markdown
+                content={title}
+                className="text-lg overflow-hidden text-ellipsis whitespace-nowrap max-w-full leading-none"
+              />
+            )}
           </a>
           {description && (
             <Markdown
@@ -35,26 +39,29 @@ export default function Footer({
         </div>
 
         <div className="flex flex-col items-center gap-2 mt-4 md:mt-0 md:items-end md:w-1/2 px-4">
-          <div className="flex gap-4 md:my-0 flex-wrap">
+          <div className="flex gap-4 md:my-0 flex-wrap justify-center md:justify-end">
             {links &&
               Object.entries(links).map(([key, link]) => (
                 <a
                   key={key}
                   href={link.href}
+                  aria-label={key}
                   className="inline-flex whitespace-nowrap items-center justify-center text-sm font-medium cursor-pointer min-h-8 text-foreground hover:text-accent-foreground transition-all"
                 >
                   {link.text ? (
                     link.text
                   ) : (
-                    <i className={cn('fa-2x', link.icon)}></i>
+                    <Image image={{ fa: link.icon }} className="fa-2x" />
                   )}
                 </a>
               ))}
           </div>
-          <Markdown
-            content={copyrightRefined}
-            className="text-muted-foreground text-xs text-center md:text-right"
-          />
+          {copyright && (
+            <Markdown
+              content={copyrightRefined}
+              className="text-muted-foreground text-xs text-center md:text-right"
+            />
+          )}
         </div>
       </div>
     </footer>

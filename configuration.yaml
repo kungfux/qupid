@@ -21,12 +21,12 @@ sections:
       get-started:
         text: Get Started
         href: '#get-started'
-      roadmap:
-        text: Roadmap
-        href: '#roadmap'
       faq:
         text: FAQ
         href: '#faq'
+      roadmap:
+        text: Roadmap
+        href: '#roadmap'
       # resources:
       #   text: Resources
       #   href: '#resources'

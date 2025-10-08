@@ -11,7 +11,7 @@ export function Card({ icon, title, description }: Card) {
           <Image image={{ fa: icon }} className="fa-2x" />
         </span>
       )}
-      {title && <h2 className="text-xl font-bold">{title}</h2>}
+      {title && <Markdown content={title} className="text-xl font-bold" />}
       {description && (
         <Markdown content={description} className="text-muted-foreground" />
       )}

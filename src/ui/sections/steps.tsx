@@ -8,15 +8,15 @@ export default function Steps({ id, title, subtitle, steps }: StepsSection) {
   return (
     <section
       id={id}
-      className="flex flex-col gap-3 items-center justify-center"
+      className="flex flex-col gap-3 items-center justify-center bg-background text-foreground py-4"
     >
       <SectionTitle title={title} subtitle={subtitle} />
-      <div className="flex flex-col md:flex-row gap-8">
+      <div className="flex flex-col max-w-full overflow-hidden md:flex-row gap-8">
         {steps?.map((step, index) => (
           <div
             key={index}
             className={cn(
-              'flex flex-col items-center text-center',
+              'flex flex-col items-center text-center z-0',
               index > 0 &&
                 'md:relative md:before:content-[""] md:before:absolute md:before:top-8 md:before:-left-1/2 md:before:w-full md:before:h-0.5 md:before:bg-primary md:before:z-[-1]',
               index < steps.length - 1 &&
@@ -26,7 +26,10 @@ export default function Steps({ id, title, subtitle, steps }: StepsSection) {
             <div className="w-16 h-16 flex items-center justify-center rounded-full bg-primary text-primary-foreground mb-4">
               <span className="text-xl font-bold">{index + 1}</span>
             </div>
-            <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
+            <Markdown
+              content={step.title}
+              className="text-xl font-semibold mb-2"
+            />
             {step.description && (
               <Markdown
                 content={step.description}
