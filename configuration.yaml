@@ -44,7 +44,7 @@ sections:
       href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs
     secondary-button:
       text: Learn More
-      href: https://github.com/kungfux/qupid/blob/main/README.md
+      href: https://github.com/kungfux/qupid?tab=readme-ov-file#qupid
 
   features:
     type: cards
@@ -60,29 +60,35 @@ sections:
       - title: Customizable
         description: Personalize your website's theme to reflect your brand and style.
         icon: fas fa-paint-brush
-      - title: Markdown Support
-        description: Write and format content easily using Markdown syntax.
-        icon: fa-brands fa-markdown
       - title: Responsive Design
         description: Optimized to look stunning on desktops, tablets, and mobile devices.
         icon: fas fa-mobile-alt
       - title: Dark Mode
         description: Enjoy built-in dark mode support for a sleek and comfortable viewing experience.
         icon: fas fa-moon
-      - title: Open Source
-        description: Free to use and modify — developed and maintained by the community.
-        icon: fas fa-code-branch
+      - title: Markdown Support
+        description: Write and format content easily using Markdown syntax.
+        icon: fa-brands fa-markdown
+      - title: Font Awesome Integration
+        description: Enhance your site with a vast library of icons from Font Awesome.
+        icon: fas fa-icons
       - title: Storybook Showcase
         description: See what sections are available and how you can configure them with [Storybook](https://kungfux.github.io/qupid/storybook/).
         icon: fas fa-s
+      - title: GitHub Integration
+        description: Use Qupid's GitHub Action to streamline deployment without storing source code copy.
+        icon: fab fa-github
+      - title: Open Source
+        description: Free to use and modify — developed and maintained by the community.
+        icon: fas fa-code-branch
 
   get-started:
     type: steps
     title: Get Started in 3 Easy Steps
     subtitle: Follow these simple steps to launch your product website quickly.
     steps:
-      - title: Use template
-        description: Use Qupid [template repository](https://github.com/new?template_name=qupid&template_owner=kungfux) to create your own project.
+      - title: Use Qupid's GitHub action or template repository
+        description: Use Qupid's [GitHub action](https://github.com/kungfux/qupid?tab=readme-ov-file#-github-custom-action) or Qupid's [template repository](https://github.com/new?template_name=qupid&template_owner=kungfux) to create your own project.
       - title: Create Configuration
         description: Define your website structure and content in the `configuration.yaml` file.
       - title: Build & Deploy
@@ -97,7 +103,7 @@ sections:
       href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs
     secondary-button:
       text: Learn More
-      href: https://github.com/kungfux/qupid/blob/main/README.md
+      href: https://github.com/kungfux/qupid?tab=readme-ov-file#qupid
 
   faq:
     type: faq
@@ -175,9 +181,6 @@ sections:
     title: What's next?
     subtitle: These exciting features are already on the roadmap.
     cards:
-      - title: GitHub Integration
-        description: Use Qupid's GitHub Action to streamline deployment without storing source code copy.
-        icon: fab fa-github
       - title: SEO Optimization
         description: Engineered with best practices to boost your search engine rankings.
         icon: fas fa-search
@@ -187,6 +190,9 @@ sections:
       - title: Expanded Sections
         description: Access more layout options for deeper adoption and customization.
         icon: fas fa-thumbs-up
+      - title: NPM Package
+        description: Install Qupid as an NPM package for easier integration into your projects.
+        icon: fab fa-npm
       - title: Custom Components
         description: Extend functionality with your own React components.
         icon: fas fa-cubes

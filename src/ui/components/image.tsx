@@ -15,6 +15,8 @@ const baseUrl = (__APP_CONFIG__ as Configuration).site?.['base-url'] || '';
 export function Image({ image, className, ...rest }: ImageProps) {
   const { href, fa, 'invert-on': invertOn } = image;
 
+  const isAbsolute = /^(?:[a-z]+:)?\/\//i.test(href || '');
+  const fullHref = href && (isAbsolute ? href : `${baseUrl}/${href}`);
   const invert =
     invertOn === ImageInvert.LIGHT
       ? 'invert dark:invert-0'
@@ -22,12 +24,8 @@ export function Image({ image, className, ...rest }: ImageProps) {
         ? 'dark:invert invert-0'
         : '';
 
-  return href ? (
-    <img
-      src={!baseUrl ? `${baseUrl}/${href}` : href}
-      className={cn(className, invert)}
-      {...rest}
-    />
+  return fullHref ? (
+    <img src={fullHref} className={cn(className, invert)} {...rest} />
   ) : (
     <i className={cn(fa, invert, className)}></i>
   );

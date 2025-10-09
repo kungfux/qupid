@@ -44,9 +44,11 @@ sections:
 - ✅ [Features](#-features)
   - 🥇 [Sections](#-sections)
   - 🥈 [Built-in capabilities](#-built-in-capabilities)
-- 🚀 [How to Use](#️-how-to-use)
-- 🛠️ [Configuration](#-configuration)
-  - 🕸️ [Site block](#-site-block)
+- 🚀 [How to Use](#-how-to-use)
+  - 🧰 [Custom GitHub action](#-github-custom-action)
+  - 🗂️ [Create from template](#️-create-from-template)
+- 🛠️ [Configuration](#️-configuration)
+  - 🕸️ [Site block](#️-site-block)
   - 🧱 [Sections block](#-sections-block)
   - 🎨 [Theme block](#-theme-block)
   - ⚓ [Section anchors](#-section-anchors)
@@ -63,58 +65,222 @@ sections:
 > [!TIP]
 > See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
 
-| Type   | HTML Element | Elements available                                |
-| ------ | ------------ | ------------------------------------------------- |
-| header | `<header>`   | Logo                                              |
-|        |              | Title                                             |
-|        |              | Navigation links                                  |
-|        |              | Light/dark theme switcher                         |
-| footer | `<footer>`   | Logo                                              |
-|        |              | Description                                       |
-|        |              | Icon links                                        |
-|        |              | Copyright text                                    |
-| hero   | `<section>`  | Image                                             |
-|        |              | Title                                             |
-|        |              | Subtitle                                          |
-|        |              | Primary and secondary buttons                     |
-| cards  | `<section>`  | Title                                             |
-|        |              | Subtitle                                          |
-|        |              | Cards (icons with title and description)          |
-| steps  | `<section>`  | Title                                             |
-|        |              | Subtitle                                          |
-|        |              | Steps (numbered icons with title and description) |
-| faq    | `<section>`  | Title                                             |
-|        |              | Subtitle                                          |
-|        |              | Questions with answers                            |
-
-> [!NOTE]
-> Most of the elements are optional. Omit property declaration in the configuration if you don't need a section to display particular element.
+| Section | Description                                                                                   |
+| ------- | --------------------------------------------------------------------------------------------- |
+| Header  | Top section with logo, title, navigation links, and theme switcher.                           |
+| Footer  | Bottom section with logo, description, icon links, and copyright text.                        |
+| Hero    | Prominent section with image, title, subtitle, and primary/secondary buttons.                 |
+| Cards   | Section with title, subtitle, and multiple cards (icons with title and description).          |
+| Steps   | Section with title, subtitle, and multiple steps (numbered icons with title and description). |
+| FAQ     | Section with title, subtitle, and multiple questions with answers.                            |
 
 ### 🥈 Built-in capabilities
 
-| Area | Capability                          |
-| ---- | ----------------------------------- |
-| UI   | Dark theme support                  |
-|      | Responsive design                   |
-|      | Customizable themes (colors, fonts) |
-|      | Markdown support                    |
-|      | Font Awesome support                |
-|      | Image inversion for light/dark mode |
+- Responsive design
+- Customizable themes (colors, fonts)
+- Dark theme support
+- Image inversion for light/dark mode
+- Markdown support
+- Font Awesome support
 
 ## 🚀 How to Use
 
-TODO: Complete 'How to Use' section.
+There are two main ways to use Qupid to generate your landing page. You can either use the custom GitHub action in your own repository or create a new repository from the template.
+
+### 🧰 GitHub custom action
+
+This option is suitable if you already have a repository for your project and want to add a landing page to it. Assuming you have a repository with some images already that can be used on the website, you can omit storing the Qupid source code in your repository. Instead, you can use the custom GitHub action that will build the website for you.
+
+1. Enable GitHub Pages in your repository settings.
+
+- Go to the "Settings" tab of your repository.
+- Select "Pages" from the sidebar.
+- Under "Source", select "GitHub Actions".
+
+2. Create a new file `.github/workflows/deploy-website.yml` in your repository with the following example content.
+
+<details>
+  <summary>Click to see example workflow content.</summary>
+
+```yml
+# Name of the workflow
+name: Deploy My Website
+
+# Trigger the workflow on push to main branch or manual trigger
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+# Permissions required for the workflow
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Use Qupid
+        uses: kungfux/qupid@main
+        with:
+          # Define your Qupid configuration here as a YAML string
+          configuration: |
+            site:
+              title: My Website
+              description: This is my website built with Qupid.
+
+            sections:
+              header:
+                type: header
+                logo:
+                  fa: fa fa-heart
+                  invert-on: light
+                title: My Website
+                links:
+                  home:
+                    text: Home
+                    href: '#hero'
+                  features:
+                    text: Features
+                    href: '#features'
+                  get-started:
+                    text: Get Started
+                    href: '#get-started'
+                  faq:
+                    text: FAQ
+                    href: '#faq'
+
+              hero:
+                type: hero
+                title: Welcome to My Website
+                subtitle: The best place to showcase your product.
+                image:
+                  href: https://www.digitalsilk.com/wp-content/uploads/2020/06/website-development-process-hero-image.png
+                  invert-on: light
+                primary-button:
+                  text: Get Started
+                  href: #
+                secondary-button:
+                  text: Learn More
+                  href: #
+
+              features:
+                type: cards
+                title: What We Offer
+                subtitle: Discover the amazing features of our product.
+                cards:
+                  - title: Easy to Use
+                    description: Simple and intuitive interface for everyone.
+                    icon: fas fa-thumbs-up
+                  - title: Customizable
+                    description: Tailor the product to fit your needs.
+                    icon: fas fa-cogs
+                  - title: Fast Performance
+                    description: Optimized for speed and efficiency.
+                    icon: fas fa-tachometer-alt
+                  - title: Secure
+                    description: Built with security in mind to protect your data.
+                    icon: fas fa-shield-alt
+                  - title: 24/7 Support
+                    description: We're here to help whenever you need us.
+                    icon: fas fa-headset
+                  - title: Affordable
+                    description: Great value for a powerful product.
+                    icon: fas fa-dollar-sign
+
+              get-started:
+                type: steps
+                title: Get Started
+                subtitle: Follow these simple steps.
+                steps:
+                  - title: Sign Up
+                    description: Create an account to get started.
+                    icon: fas fa-user-plus
+                  - title: Customize
+                    description: Tailor the product to your preferences.
+                    icon: fas fa-sliders-h
+                  - title: Launch
+                    description: Start using the product and enjoy its benefits.
+                    icon: fas fa-rocket
+
+              faq:
+                type: faq
+                title: Frequently Asked Questions
+                subtitle: Got questions? We have answers.
+                items:
+                  - question: What is this product about?
+                    answer: This product is designed to help you showcase your offerings effectively.
+                  - question: How do I get started?
+                    answer: Simply sign up, customize your settings, and launch!
+                  - question: Is there customer support available?
+                    answer: Yes, we offer 24/7 customer support to assist you.
+                  - question: Can I customize the product?
+                    answer: Absolutely! The product is highly customizable to fit your needs.
+                  - question: What are the pricing options?
+                    answer: We offer various pricing plans to suit different budgets.
+
+              footer:
+                type: footer
+                logo:
+                  fa: fa fa-heart
+                  invert-on: light
+                title: My Website
+                description: The best place to showcase your product.
+                copyright: © {year} My Website. All rights reserved.
+                links:
+                  email:
+                    icon: fas fa-envelope
+                    href: 'mailto:'
+                  phone:
+                    icon: fas fa-phone
+                    href: 'tel:'
+                  address:
+                    icon: fas fa-map-marker-alt
+                    href: #
+                  twitter:
+                    icon: fab fa-twitter
+                    href: #
+```
+
+</details>
+
+3. Commit and push the changes to your repository.
+4. Enjoy your new landing page at `https://<your-github-username>.github.io/<your-repository-name>/`.
+
+### 🗂️ Create from template
+
+If you want to have a new separate repository for your landing page, you can use the [Qupid template repository](https://github.com/new?template_name=qupid&template_owner=kungfux).
+
+1. Click on the link to create a new repository from the Qupid template.
+2. Name your repository and click "Create repository".
+3. Enable GitHub Pages in your repository settings.
+
+- Go to the "Settings" tab of your repository.
+- Select "Pages" from the sidebar.
+- Under "Source", select "GitHub Actions".
+
+4. Modify the `configuration.yaml` file in the root of the repository to customize your landing page.
+5. Commit and push the changes to your repository.
+6. Enjoy your new landing page at `https://<your-github-username>.github.io/<your-repository-name>/`.
 
 ## 🛠️ Configuration
 
-Configuration that describes the structure and the content of the website to be generated should be defined in the `configuration.yaml` file in the root of the project. There are 3 main configuration blocks: `site`, `sections`, and optinally `theme`.
+Configuration that describes the structure and the content of the website to be generated should be defined in the `configuration.yaml` file in the root of the project (or in case of using the custom GitHub action, it can be defined directly in the workflow file as a multi-line string). There are 3 main configuration blocks: `site`, `sections`, and optinally `theme`.
 
 ### 🕸️ Site block
+
+> [!WARNING]
+> The `site` block is still work in progress and may not work as expected except for `base-url`.
 
 `Site` block is used to define site's title, description, favicon, and SEO-related settings.
 
 ```yml
 site:
+  base-url: /qupid
   title: Qupid
   description: >
     Effortlessly build landing page for your product
@@ -122,9 +288,17 @@ site:
   faviconUrl: /favicon.ico
 ```
 
+The `base-url` is required if your website is hosted in a subdirectory like `https://<your-github-username>.github.io/<your-repository-name>/` to make sure all links and assets are correctly resolved. Omit it if your website is hosted in the root directory like `https://<your-domain>/`.
+
 ### 🧱 Sections block
 
 Use `sections` block to define which sections should display and in which order. Each section has it's own configuration entries.
+
+> [!NOTE]
+> Most of the elements are optional. Omit property declaration in the configuration if you don't need a section to display particular element.
+
+> [!TIP]
+> See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
 
 ```yml
 sections:

@@ -1,0 +1,168 @@
+name: qupid
+description: Generate a landing page for your product with declarative configuration and customizable sections.
+author: kungfux
+
+branding:
+  icon: https://raw.githubusercontent.com/kungfux/qupid/main/favicon-32x32.png
+  color: white
+
+inputs:
+  configuration:
+    description: Configuration in YAML format.
+    required: true
+    default: |
+      site:
+        title: My Website
+        description: This is my website built with Qupid.
+
+      sections:
+        header:
+          type: header
+          logo:
+            fa: fa fa-heart
+            invert-on: light
+          title: My Website
+          links:
+            home:
+              text: Home
+              href: '#hero'
+            features:
+              text: Features
+              href: '#features'
+            get-started:
+              text: Get Started
+              href: '#get-started'
+            faq:
+              text: FAQ
+              href: '#faq'
+
+        hero:
+          type: hero
+          title: Welcome to My Website
+          subtitle: The best place to showcase your product.
+          image:
+            href: https://www.digitalsilk.com/wp-content/uploads/2020/06/website-development-process-hero-image.png
+            invert-on: light
+          primary-button:
+            text: Get Started
+            href: #
+          secondary-button:
+            text: Learn More
+            href: #
+
+        features:
+          type: cards
+          title: What We Offer
+          subtitle: Discover the amazing features of our product.
+          cards:
+            - title: Easy to Use
+              description: Simple and intuitive interface for everyone.
+              icon: fas fa-thumbs-up
+            - title: Customizable
+              description: Tailor the product to fit your needs.
+              icon: fas fa-cogs
+            - title: Fast Performance
+              description: Optimized for speed and efficiency.
+              icon: fas fa-tachometer-alt
+            - title: Secure
+              description: Built with security in mind to protect your data.
+              icon: fas fa-shield-alt
+            - title: 24/7 Support
+              description: We're here to help whenever you need us.
+              icon: fas fa-headset
+            - title: Affordable
+              description: Great value for a powerful product.
+              icon: fas fa-dollar-sign
+
+        get-started:
+          type: steps
+          title: Get Started
+          subtitle: Follow these simple steps.
+          steps:
+            - title: Sign Up
+              description: Create an account to get started.
+              icon: fas fa-user-plus
+            - title: Customize
+              description: Tailor the product to your preferences.
+              icon: fas fa-sliders-h
+            - title: Launch
+              description: Start using the product and enjoy its benefits.
+              icon: fas fa-rocket
+
+        faq:
+          type: faq
+          title: Frequently Asked Questions
+          subtitle: Got questions? We have answers.
+          items:
+            - question: What is this product about?
+              answer: This product is designed to help you showcase your offerings effectively.
+            - question: How do I get started?
+              answer: Simply sign up, customize your settings, and launch!
+            - question: Is there customer support available?
+              answer: Yes, we offer 24/7 customer support to assist you.
+            - question: Can I customize the product?
+              answer: Absolutely! The product is highly customizable to fit your needs.
+            - question: What are the pricing options?
+              answer: We offer various pricing plans to suit different budgets.
+
+        footer:
+          type: footer
+          logo:
+            fa: fa fa-heart
+            invert-on: light
+          title: My Website
+          description: The best place to showcase your product.
+          copyright: © {year} My Website. All rights reserved.
+          links:
+            email:
+              icon: fas fa-envelope
+              href: 'mailto:'
+            phone:
+              icon: fas fa-phone
+              href: 'tel:'
+            address:
+              icon: fas fa-map-marker-alt
+              href: #
+            twitter:
+              icon: fab fa-twitter
+              href: #
+
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Clone Qupid
+      shell: bash
+      run: git clone https://github.com/kungfux/qupid.git
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: 22.x
+        cache: 'npm'
+        cache-dependency-path: ./qupid/package-lock.json
+
+    - name: Install Dependencies
+      shell: bash
+      run: npm ci
+      working-directory: ./qupid
+
+    - name: Generate Website
+      shell: bash
+      run: |
+        echo "${{ inputs.configuration }}" > configuration.yaml
+        npm run build
+      working-directory: ./qupid
+
+    - name: Setup GitHub Pages
+      uses: actions/configure-pages@v5
+      with:
+        enablement: true
+
+    - name: Upload Generated Website
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: ./qupid/dist
+
+    - name: Deploy to GitHub Pages
+      uses: actions/deploy-pages@v4
