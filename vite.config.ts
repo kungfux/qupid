@@ -15,13 +15,10 @@ const dirname =
     ? __dirname
     : path.dirname(fileURLToPath(import.meta.url));
 
-const configuration = JSON.stringify(
-  new ConfigurationManager().getConfiguration(),
-  null,
-  2
-);
+const configuration = new ConfigurationManager().getConfiguration();
 
 export default defineConfig({
+  base: configuration.site?.['base-url'] || '',
   plugins: [
     react(),
     tailwindcss(),
@@ -29,7 +26,7 @@ export default defineConfig({
       restart: ['**/*.yaml'],
     }),
     applyTheme({
-      theme: JSON.parse(configuration).theme || {},
+      theme: configuration.theme || {},
     }),
   ],
   resolve: {

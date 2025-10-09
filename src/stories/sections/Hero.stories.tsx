@@ -21,7 +21,7 @@ const data: HeroSection = {
   'primary-button': { text: 'Get Started', href: '#' },
   'secondary-button': { text: 'Learn More', href: '#' },
   image: {
-    href: '/hero.webp',
+    href: 'hero.webp',
     'invert-on': 'light',
   },
 };
@@ -58,7 +58,7 @@ export const ImageNoInvertOn: Story = {
   args: {
     ...data,
     image: {
-      href: '/hero.webp',
+      href: data.image?.href,
     },
   },
 };
@@ -67,7 +67,7 @@ export const ImageInvertOnLight: Story = {
   args: {
     ...data,
     image: {
-      href: '/hero.webp',
+      href: data.image?.href,
       'invert-on': 'light',
     },
   },
@@ -77,7 +77,7 @@ export const ImageInvertOnDark: Story = {
   args: {
     ...data,
     image: {
-      href: '/hero.webp',
+      href: data.image?.href,
       'invert-on': 'dark',
     },
   },

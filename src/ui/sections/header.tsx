@@ -1,12 +1,12 @@
 import type { HeaderSection } from '@/configuration/types/sections/header-section';
 import { cn } from '@/lib/utils';
 import { Image } from '@/ui/components/image';
+import { Link } from '@/ui/components/link';
+import { Markdown } from '@/ui/components/markdown';
 import { Sheet, SheetContent, SheetTrigger } from '@/ui/components/sheet';
 import { ThemeToggle } from '@/ui/components/theme-toggle';
 import { MenuIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-
-import { Markdown } from '../components/markdown';
 
 export default function Header({ logo, title, links }: HeaderSection) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -42,21 +42,21 @@ export default function Header({ logo, title, links }: HeaderSection) {
             <div className="flex flex-col gap-3 px-6 py-6">
               {links &&
                 Object.entries(links).map(([key, link]) => (
-                  <a
+                  <Link
                     key={key}
                     href={link.href || '#'}
                     className="text-2xl font-medium hover:text-accent-foreground"
                     onClick={() => setIsSheetOpen(false)}
                   >
                     {link.text}
-                  </a>
+                  </Link>
                 ))}
             </div>
           </SheetContent>
         </Sheet>
       )}
 
-      <a
+      <Link
         href="/"
         className="flex items-center justify-center gap-2 text-sm min-h-8 min-w-0 hover:text-accent-foreground transition-all"
         aria-label="Home"
@@ -68,7 +68,7 @@ export default function Header({ logo, title, links }: HeaderSection) {
             className="font-bold overflow-hidden text-ellipsis whitespace-nowrap text-lg leading-none"
           />
         )}
-      </a>
+      </Link>
 
       {links && (
         <div
@@ -80,13 +80,13 @@ export default function Header({ logo, title, links }: HeaderSection) {
         >
           {links &&
             Object.entries(links).map(([key, link]) => (
-              <a
+              <Link
                 key={key}
                 href={link.href}
                 className="inline-flex whitespace-nowrap items-center justify-center text-muted-foreground font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground hover:border-b hover:border-b-accent-foreground transition-all"
               >
                 {link.text}
-              </a>
+              </Link>
             ))}
         </div>
       )}

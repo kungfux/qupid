@@ -1,7 +1,6 @@
 import type { CardsSection } from '@/configuration/types/sections/cards-section';
 import { Card } from '@/ui/components/card';
-
-import { SectionTitle } from '../components/section-title';
+import { SectionTitle } from '@/ui/components/section-title';
 
 export default function Cards({ id, title, subtitle, cards }: CardsSection) {
   return (

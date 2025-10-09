@@ -1,13 +1,14 @@
 site:
+  base-url: /qupid
   title: Qupid
   description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
-  faviconUrl: /favicon.ico
+  favicon-url: /favicon.ico
 
 sections:
   header:
     type: header
     logo:
-      href: /favicon-24x24.png
+      href: favicon-24x24.png
       fa:
       invert-on: light
     title: Qupid
@@ -36,7 +37,7 @@ sections:
     title: Build Landing Pages with Qupid
     subtitle: Effortlessly build landing page for your product with declarative configuration and customizable sections.
     image:
-      href: /hero.webp
+      href: hero.webp
       invert-on: dark
     primary-button:
       text: Get Started
@@ -71,14 +72,17 @@ sections:
       - title: Open Source
         description: Free to use and modify — developed and maintained by the community.
         icon: fas fa-code-branch
+      - title: Storybook Showcase
+        description: See what sections are available and how you can configure them with [Storybook](https://kungfux.github.io/qupid/storybook/).
+        icon: fas fa-s
 
   get-started:
     type: steps
     title: Get Started in 3 Easy Steps
     subtitle: Follow these simple steps to launch your product website quickly.
     steps:
-      - title: Clone repository
-        description: Clone the Qupid [template repository](https://github.com/kungfux/qupid) to your GitHub account or local machine.
+      - title: Use template
+        description: Use Qupid [template repository](https://github.com/new?template_name=qupid&template_owner=kungfux) to create your own project.
       - title: Create Configuration
         description: Define your website structure and content in the `configuration.yaml` file.
       - title: Build & Deploy
@@ -145,6 +149,12 @@ sections:
 
           Read more about Font Awesome [here](https://fontawesome.com/).
 
+      - question: How can I use Storybook with Qupid?
+        answer: >
+          Storybook is a powerful tool for developing and showcasing UI components in isolation. Qupid uses Storybook to demonstrate the available sections and their configurations, making it easier for you to visualize and customize your website.
+
+          You can explore the Storybook showcase [here](https://kungfux.github.io/qupid/storybook/).
+
       - question: Can I customize the design of my website?
         answer: Yes! Qupid offers customizable themes and section-based layouts to help you create a website that reflects your brand.
 
@@ -187,7 +197,7 @@ sections:
   footer:
     type: footer
     logo:
-      href: /favicon-24x24.png
+      href: favicon-24x24.png
       fa:
       invert-on: light
     title: Qupid

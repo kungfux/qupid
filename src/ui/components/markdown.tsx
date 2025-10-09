@@ -1,3 +1,4 @@
+import { Link } from '@/ui/components/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -27,7 +28,8 @@ export function Markdown({ content, className }: MarkdownProps) {
         em: ({ ...props }) => <em className="italic" {...props} />,
         del: ({ ...props }) => <del className="line-through" {...props} />,
         a: ({ ...props }) => (
-          <a
+          <Link
+            href={props.href || '#'}
             className="text-primary hover:text-primary/90 transition-all"
             {...props}
           />

@@ -1,7 +1,7 @@
 import type { FooterSection } from '@/configuration/types/sections/footer-section';
 import { Image } from '@/ui/components/image';
-
-import { Markdown } from '../components/markdown';
+import { Link } from '@/ui/components/link';
+import { Markdown } from '@/ui/components/markdown';
 
 export default function Footer({
   logo,
@@ -18,7 +18,7 @@ export default function Footer({
     <footer className="w-full border-t px-4 lg:px-32 py-4 bg-background text-foreground">
       <div className="flex flex-col md:flex-row w-full mx-auto justify-between items-center">
         <div className="flex flex-col items-center md:items-start gap-2 md:w-1/2 px-4 max-w-full">
-          <a
+          <Link
             className="flex items-center justify-center gap-2 font-bold min-h-8 max-w-full text-foreground hover:text-accent-foreground transition-all"
             href="/"
           >
@@ -29,7 +29,7 @@ export default function Footer({
                 className="text-lg overflow-hidden text-ellipsis whitespace-nowrap max-w-full leading-none"
               />
             )}
-          </a>
+          </Link>
           {description && (
             <Markdown
               content={description}
@@ -42,7 +42,7 @@ export default function Footer({
           <div className="flex gap-4 md:my-0 flex-wrap justify-center md:justify-end">
             {links &&
               Object.entries(links).map(([key, link]) => (
-                <a
+                <Link
                   key={key}
                   href={link.href}
                   aria-label={key}
@@ -53,7 +53,7 @@ export default function Footer({
                   ) : (
                     <Image image={{ fa: link.icon }} className="fa-2x" />
                   )}
-                </a>
+                </Link>
               ))}
           </div>
           {copyright && (

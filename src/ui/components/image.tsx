@@ -9,6 +9,9 @@ interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   className?: string;
 }
 
+// @ts-expect-error injected at build time
+const baseUrl = (__APP_CONFIG__ as Configuration).site?.['base-url'] || '';
+
 export function Image({ image, className, ...rest }: ImageProps) {
   const { href, fa, 'invert-on': invertOn } = image;
 
@@ -20,7 +23,11 @@ export function Image({ image, className, ...rest }: ImageProps) {
         : '';
 
   return href ? (
-    <img src={href} className={cn(className, invert)} {...rest} />
+    <img
+      src={!baseUrl ? `${baseUrl}/${href}` : href}
+      className={cn(className, invert)}
+      {...rest}
+    />
   ) : (
     <i className={cn(fa, invert, className)}></i>
   );

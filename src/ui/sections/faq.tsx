@@ -1,13 +1,12 @@
 import type { FaqSection } from '@/configuration/types/sections/faq-section';
-
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '../components/accordion';
-import { Markdown } from '../components/markdown';
-import { SectionTitle } from '../components/section-title';
+} from '@/ui/components/accordion';
+import { Markdown } from '@/ui/components/markdown';
+import { SectionTitle } from '@/ui/components/section-title';
 
 export default function Faq(props: FaqSection) {
   return (

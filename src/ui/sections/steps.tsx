@@ -1,8 +1,7 @@
 import type { StepsSection } from '@/configuration/types/sections/steps-section';
 import { cn } from '@/lib/utils';
-
-import { Markdown } from '../components/markdown';
-import { SectionTitle } from '../components/section-title';
+import { Markdown } from '@/ui/components/markdown';
+import { SectionTitle } from '@/ui/components/section-title';
 
 export default function Steps({ id, title, subtitle, steps }: StepsSection) {
   return (

@@ -8,6 +8,8 @@
 
 Effortlessly build landing page for your product with declarative configuration and customizable sections. Qupid is made to prepare and build the landing page quickly.
 
+🚀 [Demo](https://kungfux.github.io/qupid/) | 📚 [Storybook](https://kungfux.github.io/qupid/storybook/) | ⚡️ [Stackbitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) | 🐙 [GitHub](https://github.com/kungfux/qupid)
+
 \*\*\*
 
 Qupid is a React project that is constructed from your configuration definition where you describe what sections of the website you need and in which order. Then, your static website is being generated that you can publish.
@@ -58,10 +60,10 @@ sections:
 
 ### 🥇 Sections
 
-> [!NOTE]
-> Most of the components are optional. Omit property declaration in the configuration if you don't need a section to display particular component.
+> [!TIP]
+> See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
 
-| Type   | HTML Element | Components available                              |
+| Type   | HTML Element | Elements available                                |
 | ------ | ------------ | ------------------------------------------------- |
 | header | `<header>`   | Logo                                              |
 |        |              | Title                                             |
@@ -85,6 +87,9 @@ sections:
 |        |              | Subtitle                                          |
 |        |              | Questions with answers                            |
 
+> [!NOTE]
+> Most of the elements are optional. Omit property declaration in the configuration if you don't need a section to display particular element.
+
 ### 🥈 Built-in capabilities
 
 | Area | Capability                          |
@@ -93,6 +98,8 @@ sections:
 |      | Responsive design                   |
 |      | Customizable themes (colors, fonts) |
 |      | Markdown support                    |
+|      | Font Awesome support                |
+|      | Image inversion for light/dark mode |
 
 ## 🚀 How to Use
 

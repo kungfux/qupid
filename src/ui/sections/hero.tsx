@@ -1,8 +1,7 @@
 import type { HeroSection } from '@/configuration/types/sections/hero-section';
 import { Button } from '@/ui/components/button';
-
-import { Image } from '../components/image';
-import { Markdown } from '../components/markdown';
+import { Image } from '@/ui/components/image';
+import { Markdown } from '@/ui/components/markdown';
 
 export default function Hero({
   id,
