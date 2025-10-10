@@ -1,0 +1,31 @@
+name: 💡 Feature Request
+description: Suggest a new feature or enhancement
+title: '[Feature] '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: feature_description
+    attributes:
+      label: Describe the feature
+      description: What would you like to see added or improved?
+      placeholder: 'e.g. It would be great to have a dark mode option for better usability at night.'
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case or motivation
+      description: Why is this feature important? How would it help you or others?
+      placeholder: 'e.g. Many users prefer dark mode to reduce eye strain in low-light environments.'
+    validations:
+      required: false
+
+  - type: textarea
+    id: implementation_ideas
+    attributes:
+      label: Possible implementation (optional)
+      description: Share any ideas for how this could be implemented
+      placeholder: 'e.g. A toggle switch in the settings menu to switch between light and dark modes.'
+    validations:
+      required: false

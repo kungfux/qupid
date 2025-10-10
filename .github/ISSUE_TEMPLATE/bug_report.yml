@@ -1,0 +1,47 @@
+name: 🐛 Bug Report
+description: Report a bug or unexpected behavior
+title: '[Bug] '
+labels: [bug]
+body:
+  - type: dropdown
+    id: generation_method
+    attributes:
+      label: How did you generate the website?
+      description: Select the method you used to generate the website
+      options:
+        - Qupid custom action
+        - Qupid template
+        - Qupid fork
+    validations:
+      required: true
+
+  - type: textarea
+    id: bug_description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is
+      placeholder: 'e.g. When I click the submit button on the contact form, nothing happens.'
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the steps to reproduce the behavior
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected behavior
+      description: Describe what you expected to happen instead
+      placeholder: 'e.g. I expected the form to submit and show a success message.'
+    validations:
+      required: false

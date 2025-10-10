@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Read the documentation
+    url: https://github.com/kungfux/qupid?tab=readme-ov-file#qupid
+    about: Find answers in the documentation
+  - name: 🗨️ Ask community for the help
+    url: https://github.com/kungfux/qupid/discussions
+    about: Get help from the community on GitHub Discussions
