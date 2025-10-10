@@ -1,4 +1,5 @@
 import { ThemeProvider } from '@/theme-provider';
+import { useEffect } from 'react';
 
 import './app.css';
 import type { Configuration } from './configuration/types/configuration';
@@ -25,7 +26,9 @@ const footer = Object.values(configuration?.sections || {}).find(
 ) as FooterSection;
 
 function App() {
-  document.title = configuration?.site.title;
+  useEffect(() => {
+    document.title = configuration?.site.title || '';
+  }, []);
 
   return (
     <ThemeProvider defaultTheme="dark" storageKey="theme">
