@@ -105,9 +105,11 @@ This option is suitable if you already have a repository for your project and wa
 ```yml
 name: Deploy My Website
 
-on:
-  push:
-    branches: ['main', 'master'] # Set a branch to trigger the workflow on push
+on: # Choose when to trigger the workflow on push or manual trigger
+  push: # Trigger on push to main or master branch
+    branches:
+      - main
+      - master
   workflow_dispatch: # Allow manual triggering of the workflow
 
 permissions:

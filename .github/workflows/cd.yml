@@ -1,8 +1,10 @@
-name: Deploy Website
+name: Continuous Deployment
 
 on:
   push:
-    branches: ['main', 'master']
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -44,6 +46,7 @@ jobs:
         run: npm run build
 
       - name: Build Storybook
+        if: ${{ github.repository == 'kungfux/qupid' }}
         run: npm run build-storybook -- -o dist/storybook
 
       - name: Setup Pages

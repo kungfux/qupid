@@ -1,0 +1,49 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - ".github/**"
+      - "!.github/workflows/ci.yml"
+      - ".devcontainer/**"
+      - .gitignore
+      - "*.md"
+      - LICENSE
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+    - ".github/**"
+    - "!.github/workflows/ci.yml"
+    - ".devcontainer/**"
+    - .gitignore
+    - "*.md"
+    - LICENSE
+  workflow_dispatch:
+
+jobs:
+  build:
+    if: ${{ github.repository == 'kungfux/qupid' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Restore
+        run: npm ci
+
+      - name: Test
+        run: npm run lint
+
+      - name: Build Qupid
+        run: npm run build
+
+      - name: Build Storybook
+        run: npm run build-storybook
