@@ -136,7 +136,7 @@ runs:
       run: git clone https://github.com/kungfux/qupid.git
 
     - name: Setup Node.js
-      uses: actions/setup-node@v3
+      uses: actions/setup-node@v5
       with:
         node-version: 22.x
         cache: 'npm'
@@ -165,7 +165,7 @@ runs:
         enablement: true
 
     - name: Upload Generated Website
-      uses: actions/upload-pages-artifact@v3
+      uses: actions/upload-pages-artifact@v4
       with:
         path: ./qupid/dist
 
