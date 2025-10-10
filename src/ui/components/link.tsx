@@ -1,24 +1,16 @@
+import { resolveHref } from '@/href';
+
 interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   className?: string;
   children?: React.ReactNode;
 }
 
-// @ts-expect-error injected at build time
-const baseUrl = (__APP_CONFIG__ as Configuration).site?.['base-url'] || '/';
-
 export function Link({ href, className, children, ...rest }: LinkProps) {
-  const isAbsolute = /^(?:[a-z]+:)?\/\//i.test(href);
-  const isMailto = /^mailto:/i.test(href);
-  const isTel = /^tel:/i.test(href);
-
-  const fullHref =
-    isAbsolute || isMailto || isTel
-      ? href
-      : `${baseUrl}/${href}`.replace(/\/\/+/g, '/').replace(':/', '://');
+  const resolvedHref = resolveHref(href);
 
   return (
-    <a href={fullHref} className={className} {...rest}>
+    <a href={resolvedHref} className={className} {...rest}>
       {children}
     </a>
   );
