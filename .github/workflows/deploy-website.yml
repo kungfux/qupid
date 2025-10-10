@@ -2,7 +2,7 @@ name: Deploy Website
 
 on:
   push:
-    branches: ['main']
+    branches: ['main', 'master']
   workflow_dispatch:
 
 permissions:
@@ -35,6 +35,10 @@ jobs:
 
       - name: Test
         run: npm run lint
+
+      - name: Set QUPID_BASE_URL env variable
+        run: |
+          echo "QUPID_BASE_URL=/${GITHUB_REPOSITORY##*/}" >> $GITHUB_ENV
 
       - name: Build Qupid
         run: npm run build

@@ -147,6 +147,11 @@ runs:
       run: npm ci
       working-directory: ./qupid
 
+    - name: Set QUPID_BASE_URL env variable
+      shell: bash
+      run: |
+        echo "QUPID_BASE_URL=/${GITHUB_REPOSITORY##*/}" >> $GITHUB_ENV
+
     - name: Generate Website
       shell: bash
       run: |

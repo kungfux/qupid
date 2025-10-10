@@ -2,6 +2,7 @@ import fs from 'fs';
 import { load as loadYaml } from 'js-yaml';
 
 import { info } from '../../log';
+import { getQupidVariables } from './environment';
 import type { Configuration } from './types/configuration';
 
 class ConfigurationManager {
@@ -12,11 +13,15 @@ class ConfigurationManager {
     '⚠️ No user configuration found, using the default one...';
 
   getConfiguration(): Configuration {
-    const fileConfig = this.loadFromYaml();
-    if (fileConfig) {
+    const configuration = this.loadFromYaml();
+
+    if (configuration) {
       info(this.format(this.messageUseConfiguration, this.configurationFile));
-      info('🛠️ Configuration:', fileConfig);
-      return fileConfig as Configuration;
+
+      this.applyEnvironmentOverrides(configuration);
+      info('🛠️ Configuration:', configuration);
+
+      return configuration as Configuration;
     }
 
     throw new Error(this.messageNoConfiguration);
@@ -30,6 +35,19 @@ class ConfigurationManager {
     const file = fs.readFileSync(this.configurationFile, 'utf8');
     const data = loadYaml(file);
     return data as Configuration;
+  }
+
+  private applyEnvironmentOverrides(
+    configuration: Configuration
+  ): Configuration {
+    const envVars = getQupidVariables();
+
+    if (envVars.QUPID_BASE_URL) {
+      configuration.site = configuration.site || {};
+      configuration.site['base-url'] = envVars.QUPID_BASE_URL;
+    }
+
+    return configuration;
   }
 
   private format(template: string, ...args: string[]): string {

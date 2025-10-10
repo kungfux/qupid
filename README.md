@@ -103,16 +103,13 @@ This option is suitable if you already have a repository for your project and wa
   <summary>Click to see example workflow content.</summary>
 
 ```yml
-# Name of the workflow
 name: Deploy My Website
 
-# Trigger the workflow on push to main branch or manual trigger
 on:
   push:
-    branches: ['main']
-  workflow_dispatch:
+    branches: ['main', 'master'] # Set a branch to trigger the workflow on push
+  workflow_dispatch: # Allow manual triggering of the workflow
 
-# Permissions required for the workflow
 permissions:
   contents: read
   pages: write
