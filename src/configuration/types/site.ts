@@ -1,6 +1,14 @@
 export interface Site {
-  'base-url'?: string;
-  title: string;
+  base_url?: string;
+  title?: string;
+  favicon_url?: string;
+  seo?: SEO;
+}
+
+export interface SEO {
   description?: string;
-  faviconUrl?: string;
+  author?: string;
+  canonical_url?: string;
+  image?: string;
+  keywords?: string[];
 }

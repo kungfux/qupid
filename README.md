@@ -84,6 +84,8 @@ Qupid comes with pre-built sections that you can use to create your landing page
 - Image inversion for light/dark mode
 - Markdown support
 - Font Awesome support
+- SEO optimization with meta tags
+- Open Graph tags for better social media sharing
 
 ## 🚀 How to Use
 
@@ -274,7 +276,9 @@ Configuration that describes the structure and the content of the website to be 
 
 ### 🕸️ Site block
 
-`Site` block is used to define site's title, description, favicon, and SEO-related settings.
+`Site` block is used to define site's title, favicon, base URL and SEO-related settings.
+
+SEO settings are optional but recommended to improve your website's visibility on search engines and social media platforms. Each SEO property generates corresponding meta tags in the HTML head section as well as Open Graph tags for better sharing on social media.
 
 ```yml
 site:
@@ -283,8 +287,9 @@ site:
   favicon_url: /favicon.ico
   seo:
     description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
-    canonical_url: https://kungfux.github.io/qupid/
     author: kungfux
+    canonical_url: https://kungfux.github.io/qupid/
+    image: https://kungfux.github.io/qupid/og-image.png
     keywords:
       - qupid
       - landing page generator
@@ -294,8 +299,6 @@ site:
       - product website
       - github action
       - template repository
-    open_graph:
-      image: /og-image.png
 ```
 
 > [!NOTE]
@@ -344,7 +347,8 @@ theme:
       font-mono: 'Menlo, monospace'
 ```
 
-The easiest way to customize a theme is to use online tools like https://tweakcn.com/ or https://ui.shadcn.com/themes to generate all necessary keys and values.
+> [!TIP]
+> The easiest way to customize a theme is to use online tools like https://tweakcn.com/ or https://ui.shadcn.com/themes to generate all necessary keys and values.
 
 ### ⚓ Section anchors
 

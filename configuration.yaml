@@ -3,8 +3,9 @@ site:
   favicon_url: /favicon.ico
   seo:
     description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
-    canonical_url: https://kungfux.github.io/qupid/
     author: Alexander Fuks
+    canonical_url: https://kungfux.github.io/qupid/
+    image: https://kungfux.github.io/qupid/og-image.png
     keywords:
       - qupid
       - landing page generator
@@ -14,8 +15,6 @@ site:
       - product website
       - github action
       - template repository
-    open_graph:
-      image: /og-image.png
 
 sections:
   header:
@@ -92,7 +91,7 @@ sections:
   integrations:
     type: cards
     title: Seamless Integrations
-    subtitle: Qupid works effortlessly with popular tools.
+    subtitle: Qupid works with popular tools out of the box.
     cards:
       - title: Markdown
         description: Write and format your content using the widely adopted [Markdown](https://www.markdownguide.org/) syntax.
@@ -109,6 +108,9 @@ sections:
       - title: GitHub Pages
         description: Host your Qupid-generated static site directly on [GitHub Pages](https://github.com/kungfux/qupid?tab=readme-ov-file#%EF%B8%8F-create-from-template).
         icon: fab fa-github
+      - title: Open Graph Tags
+        description: Enhance your link sharing on social media platforms with customizable [Open Graph](https://ogp.me/) tags.
+        icon: fas fa-share-alt
 
   get_started:
     type: steps
@@ -215,9 +217,6 @@ sections:
       - title: Expanded Sections
         description: Access more layout options for deeper adoption and customization.
         icon: fas fa-thumbs-up
-      - title: NPM Package
-        description: Install Qupid as an NPM package for easier integration into your projects.
-        icon: fab fa-npm
       - title: Custom Components
         description: Extend functionality with your own React components.
         icon: fas fa-cubes

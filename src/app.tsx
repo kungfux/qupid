@@ -1,5 +1,4 @@
 import { ThemeProvider } from '@/theme-provider';
-import { useEffect } from 'react';
 
 import './app.css';
 import type { Configuration } from './configuration/types/configuration';
@@ -11,6 +10,7 @@ import {
   HEADER_SECTION_TYPE,
   type HeaderSection,
 } from './configuration/types/sections/header-section';
+import { Head } from './head';
 import Sections from './sections';
 import Footer from './ui/sections/footer';
 import Header from './ui/sections/header';
@@ -26,38 +26,38 @@ const footer = Object.values(configuration?.sections || {}).find(
 ) as FooterSection;
 
 function App() {
-  useEffect(() => {
-    document.title = configuration?.site.title || '';
-  }, []);
-
   return (
-    <ThemeProvider defaultTheme="dark" storageKey="theme">
-      {header && (
-        <Header
-          key={HEADER_SECTION_TYPE}
-          logo={header.logo}
-          title={header.title}
-          links={header.links}
-        />
-      )}
+    <>
+      <Head {...configuration?.site} />
 
-      {configuration?.sections && (
-        <main className="flex flex-col gap-32 py-8 md:py-16 lg:py-18 px-6 md:px-12 lg:px-32">
-          <Sections sections={configuration.sections} />
-        </main>
-      )}
+      <ThemeProvider defaultTheme="dark" storageKey="theme">
+        {header && (
+          <Header
+            key={HEADER_SECTION_TYPE}
+            logo={header.logo}
+            title={header.title}
+            links={header.links}
+          />
+        )}
 
-      {footer && (
-        <Footer
-          key={FOOTER_SECTION_TYPE}
-          logo={footer.logo}
-          title={footer.title}
-          description={footer.description}
-          copyright={footer.copyright}
-          links={footer.links}
-        />
-      )}
-    </ThemeProvider>
+        {configuration?.sections && (
+          <main className="flex flex-col gap-32 py-8 md:py-16 lg:py-18 px-6 md:px-12 lg:px-32">
+            <Sections sections={configuration.sections} />
+          </main>
+        )}
+
+        {footer && (
+          <Footer
+            key={FOOTER_SECTION_TYPE}
+            logo={footer.logo}
+            title={footer.title}
+            description={footer.description}
+            copyright={footer.copyright}
+            links={footer.links}
+          />
+        )}
+      </ThemeProvider>
+    </>
   );
 }
 
