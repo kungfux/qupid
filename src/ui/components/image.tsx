@@ -11,7 +11,7 @@ interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 }
 
 export function Image({ image, className, ...rest }: ImageProps) {
-  const { href, fa, 'invert-on': invertOn } = image;
+  const { href, fa, invert_on: invertOn } = image;
 
   const resolvedHref = resolveHref(href);
   const invert =

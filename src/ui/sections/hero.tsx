@@ -8,8 +8,8 @@ export default function Hero({
   title,
   subtitle,
   image,
-  'primary-button': primaryButton,
-  'secondary-button': secondaryButton,
+  primary_button: primaryButton,
+  secondary_button: secondaryButton,
 }: HeroSection) {
   return (
     <section

@@ -26,7 +26,7 @@ site:
   description: >
     Effortlessly build landing page for your product
     with declarative configuration and customizable sections.
-  faviconUrl: /favicon.ico
+  favicon_url: /favicon.ico
 
 sections:
   header:
@@ -62,8 +62,7 @@ sections:
 
 ### 🥇 Sections
 
-> [!TIP]
-> See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
+Qupid comes with pre-built sections that you can use to create your landing page. You can choose which sections to include and in which order. Each section is customizable with various options.
 
 | Section | Description                                                                                   |
 | ------- | --------------------------------------------------------------------------------------------- |
@@ -73,6 +72,9 @@ sections:
 | Cards   | Section with title, subtitle, and multiple cards (icons with title and description).          |
 | Steps   | Section with title, subtitle, and multiple steps (numbered icons with title and description). |
 | FAQ     | Section with title, subtitle, and multiple questions with answers.                            |
+
+> [!TIP]
+> See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
 
 ### 🥈 Built-in capabilities
 
@@ -137,7 +139,7 @@ jobs:
                 type: header
                 logo:
                   fa: fa fa-heart
-                  invert-on: light
+                  invert_on: light
                 title: My Website
                 links:
                   home:
@@ -146,9 +148,9 @@ jobs:
                   features:
                     text: Features
                     href: '#features'
-                  get-started:
+                  get_started:
                     text: Get Started
-                    href: '#get-started'
+                    href: '#get_started'
                   faq:
                     text: FAQ
                     href: '#faq'
@@ -159,11 +161,11 @@ jobs:
                 subtitle: The best place to showcase your product.
                 image:
                   href: https://www.digitalsilk.com/wp-content/uploads/2020/06/website-development-process-hero-image.png
-                  invert-on: light
-                primary-button:
+                  invert_on: light
+                primary_button:
                   text: Get Started
                   href: #
-                secondary-button:
+                secondary_button:
                   text: Learn More
                   href: #
 
@@ -191,7 +193,7 @@ jobs:
                     description: Great value for a powerful product.
                     icon: fas fa-dollar-sign
 
-              get-started:
+              get_started:
                 type: steps
                 title: Get Started
                 subtitle: Follow these simple steps.
@@ -226,7 +228,7 @@ jobs:
                 type: footer
                 logo:
                   fa: fa fa-heart
-                  invert-on: light
+                  invert_on: light
                 title: My Website
                 description: The best place to showcase your product.
                 copyright: © {year} My Website. All rights reserved.
@@ -272,32 +274,38 @@ Configuration that describes the structure and the content of the website to be 
 
 ### 🕸️ Site block
 
-> [!WARNING]
-> The `site` block is still work in progress and may not work as expected except for `base-url`.
-
 `Site` block is used to define site's title, description, favicon, and SEO-related settings.
 
 ```yml
 site:
-  base-url: /qupid
+  base_url: /qupid
   title: Qupid
-  description: >
-    Effortlessly build landing page for your product
-    with declarative configuration and customizable sections.
-  faviconUrl: /favicon.ico
+  favicon_url: /favicon.ico
+  seo:
+    description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
+    canonical_url: https://kungfux.github.io/qupid/
+    author: kungfux
+    keywords:
+      - qupid
+      - landing page generator
+      - landing page builder
+      - static site generator
+      - static site builder
+      - product website
+      - github action
+      - template repository
+    open_graph:
+      image: /og-image.png
 ```
 
-The `base-url` is required if your website is hosted in a subdirectory like `https://<your-github-username>.github.io/<your-repository-name>/` to make sure all links and assets are correctly resolved. Omit it if your website is hosted in the root directory like `https://<your-domain>/`.
+> [!NOTE]
+> The `base_url` is required if your website is hosted in a subdirectory like `https://<your-github-username>.github.io/<your-repository-name>/` to make sure all links and assets are correctly resolved. Omit it if your website is hosted in the root directory like `https://<your-domain>/`. For GitHub Pages, the `base_url` is being set automatically from the repository name in both the custom GitHub action and the template repository workflow.
 
 ### 🧱 Sections block
 
-Use `sections` block to define which sections should display and in which order. Each section has it's own configuration entries.
+Use `sections` block to define which sections should display and in which order.
 
-> [!NOTE]
-> Most of the elements are optional. Omit property declaration in the configuration if you don't need a section to display particular element.
-
-> [!TIP]
-> See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
+Each section has it's own configuration entries.Most of the elements are optional. Omit property declaration in the configuration if you don't need a section to display particular element.
 
 ```yml
 sections:
@@ -310,6 +318,9 @@ sections:
   footer:
     type: footer
 ```
+
+> [!TIP]
+> See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
 
 ### 🎨 Theme block
 
@@ -388,7 +399,7 @@ sections:
 
 ### 🖼️ Images and light/dark themes
 
-To make images adapt to light/dark themes, you can specify `invert-on` setting with either `light` or `dark` value. The image will be inverted when the specified theme is active.
+To make images adapt to light/dark themes, you can specify `invert_on` setting with either `light` or `dark` value. The image will be inverted when the specified theme is active.
 
 ```yml
 sections:
@@ -396,7 +407,7 @@ sections:
     type: hero
     image:
       href: /hero-light.png
-      invert-on: dark
+      invert_on: dark
 ```
 
 ## 🤝 Feedback and Contributions

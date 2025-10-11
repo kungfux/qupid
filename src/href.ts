@@ -1,5 +1,5 @@
 // @ts-expect-error injected at build time
-const baseUrl = (__APP_CONFIG__ as Configuration).site?.['base-url'] || '';
+const baseUrl = (__APP_CONFIG__ as Configuration).site?.base_url || '';
 
 export function resolveHref(href: string | undefined): string | undefined {
   if (!href) return undefined;

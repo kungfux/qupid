@@ -36,8 +36,8 @@ export default function Sections({ sections }: Record<string, Section>) {
               title={hero.title}
               subtitle={hero.subtitle}
               image={hero.image}
-              primary-button={hero['primary-button']}
-              secondary-button={hero['secondary-button']}
+              primary_button={hero.primary_button}
+              secondary_button={hero.secondary_button}
             />
           );
         }

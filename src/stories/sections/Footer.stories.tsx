@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 const data: FooterSection = {
   logo: {
     href: 'favicon-24x24.png',
-    'invert-on': 'light',
+    invert_on: 'light',
   },
   title: 'My Website',
   description: 'This is my awesome website footer description.',

@@ -1,15 +1,29 @@
 site:
-  title: Qupid
-  description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
-  favicon-url: /favicon.ico
+  title: Qupid - Effortless Landing Page Builder
+  favicon_url: /favicon.ico
+  seo:
+    description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
+    canonical_url: https://kungfux.github.io/qupid/
+    author: Alexander Fuks
+    keywords:
+      - qupid
+      - landing page generator
+      - landing page builder
+      - static site generator
+      - static site builder
+      - product website
+      - github action
+      - template repository
+    open_graph:
+      image: /og-image.png
 
 sections:
   header:
     type: header
     logo:
-      href: favicon-24x24.png
+      href: /favicon-24x24.png
       fa:
-      invert-on: light
+      invert_on: light
     title: Qupid
     links:
       home:
@@ -18,9 +32,12 @@ sections:
       features:
         text: Features
         href: '#features'
-      get-started:
+      integrations:
+        text: Integrations
+        href: '#integrations'
+      get_started:
         text: Get Started
-        href: '#get-started'
+        href: '#get_started'
       faq:
         text: FAQ
         href: '#faq'
@@ -36,12 +53,12 @@ sections:
     title: Build Landing Pages with Qupid
     subtitle: Effortlessly build landing page for your product with declarative configuration and customizable sections.
     image:
-      href: hero.webp
-      invert-on: dark
-    primary-button:
+      href: /hero.webp
+      invert_on: dark
+    primary_button:
       text: Get Started
-      href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs
-    secondary-button:
+      href: https://github.com/kungfux/qupid?tab=readme-ov-file#-how-to-use
+    secondary_button:
       text: Learn More
       href: https://github.com/kungfux/qupid?tab=readme-ov-file#qupid
 
@@ -65,42 +82,54 @@ sections:
       - title: Dark Mode
         description: Enjoy built-in dark mode support for a sleek and comfortable viewing experience.
         icon: fas fa-moon
-      - title: Markdown Support
-        description: Write and format content easily using Markdown syntax.
-        icon: fa-brands fa-markdown
-      - title: Font Awesome Integration
-        description: Enhance your site with a vast library of icons from Font Awesome.
-        icon: fas fa-icons
-      - title: Storybook Showcase
-        description: See what sections are available and how you can configure them with [Storybook](https://kungfux.github.io/qupid/storybook/).
-        icon: fas fa-s
-      - title: GitHub Integration
-        description: Use Qupid's GitHub Action to streamline deployment without storing source code copy.
-        icon: fab fa-github
+      - title: SEO Optimization
+        description: Engineered with best practices to boost your search engine rankings.
+        icon: fas fa-search
       - title: Open Source
         description: Free to use and modify — developed and maintained by the community.
         icon: fas fa-code-branch
 
-  get-started:
+  integrations:
+    type: cards
+    title: Seamless Integrations
+    subtitle: Qupid works effortlessly with popular tools.
+    cards:
+      - title: Markdown
+        description: Write and format your content using the widely adopted [Markdown](https://www.markdownguide.org/) syntax.
+        icon: fa-brands fa-markdown
+      - title: Font Awesome
+        description: Access a vast library of scalable vector [icons](https://fontawesome.com/) to enhance your website's visual appeal.
+        icon: fab fa-font-awesome
+      - title: Storybook
+        description: Explore and visualize Qupid's sections and configurations with [Storybook](https://kungfux.github.io/qupid/storybook/).
+        icon: fas fa-s
+      - title: GitHub Actions
+        description: Automate your deployment process with Qupid's [custom GitHub Action](https://github.com/kungfux/qupid?tab=readme-ov-file#-github-custom-action) without storing source code copy.
+        icon: fab fa-github
+      - title: GitHub Pages
+        description: Host your Qupid-generated static site directly on [GitHub Pages](https://github.com/kungfux/qupid?tab=readme-ov-file#%EF%B8%8F-create-from-template).
+        icon: fab fa-github
+
+  get_started:
     type: steps
     title: Get Started in 3 Easy Steps
     subtitle: Follow these simple steps to launch your product website quickly.
     steps:
-      - title: Use Qupid's GitHub action or template repository
-        description: Use Qupid's [GitHub action](https://github.com/kungfux/qupid?tab=readme-ov-file#-github-custom-action) or Qupid's [template repository](https://github.com/new?template_name=qupid&template_owner=kungfux) to create your own project.
+      - title: Choose Setup Method
+        description: Select either the custom GitHub Action or the template repository workflow to kickstart your project.
       - title: Create Configuration
         description: Define your website structure and content in the `configuration.yaml` file or action workflow file.
       - title: Build & Deploy
-        description: Generate your static site and deploy it to your preferred hosting service.
+        description: Generate your static site and deploy it to your preferred hosting service like GitHub Pages, Netlify, or Vercel.
 
-  try-now:
+  try_now:
     type: hero
     title: Try Now
     subtitle: Build landing page for your product within just a few minutes.
-    primary-button:
+    primary_button:
       text: Build Now
-      href: https://github.com/kungfux/qupid # TODO: Change to GitHub clone URL, later to actions docs
-    secondary-button:
+      href: https://github.com/kungfux/qupid?tab=readme-ov-file#-how-to-use
+    secondary_button:
       text: Learn More
       href: https://github.com/kungfux/qupid?tab=readme-ov-file#qupid
 
@@ -180,9 +209,6 @@ sections:
     title: What's next?
     subtitle: These exciting features are already on the roadmap.
     cards:
-      - title: SEO Optimization
-        description: Engineered with best practices to boost your search engine rankings.
-        icon: fas fa-search
       - title: Analytics Integration
         description: Monitor visitor behavior and site performance with your favorite analytics tools.
         icon: fas fa-chart-pie
@@ -202,9 +228,9 @@ sections:
   footer:
     type: footer
     logo:
-      href: favicon-24x24.png
+      href: /favicon-24x24.png
       fa:
-      invert-on: light
+      invert_on: light
     title: Qupid
     description: Effortlessly build landing page for your product.
     copyright: © {year} Qupid. All rights reserved.

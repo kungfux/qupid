@@ -13,14 +13,13 @@ inputs:
     default: |
       site:
         title: My Website
-        description: This is my website built with Qupid.
 
       sections:
         header:
           type: header
           logo:
             fa: fa fa-heart
-            invert-on: light
+            invert_on: light
           title: My Website
           links:
             home:
@@ -29,9 +28,9 @@ inputs:
             features:
               text: Features
               href: '#features'
-            get-started:
+            get_started:
               text: Get Started
-              href: '#get-started'
+              href: '#get_started'
             faq:
               text: FAQ
               href: '#faq'
@@ -42,11 +41,11 @@ inputs:
           subtitle: The best place to showcase your product.
           image:
             href: https://www.digitalsilk.com/wp-content/uploads/2020/06/website-development-process-hero-image.png
-            invert-on: light
-          primary-button:
+            invert_on: light
+          primary_button:
             text: Get Started
             href: #
-          secondary-button:
+          secondary_button:
             text: Learn More
             href: #
 
@@ -74,7 +73,7 @@ inputs:
               description: Great value for a powerful product.
               icon: fas fa-dollar-sign
 
-        get-started:
+        get_started:
           type: steps
           title: Get Started
           subtitle: Follow these simple steps.
@@ -109,7 +108,7 @@ inputs:
           type: footer
           logo:
             fa: fa fa-heart
-            invert-on: light
+            invert_on: light
           title: My Website
           description: The best place to showcase your product.
           copyright: © {year} My Website. All rights reserved.
@@ -126,7 +125,6 @@ inputs:
             twitter:
               icon: fab fa-twitter
               href: #
-
 
 runs:
   using: 'composite'

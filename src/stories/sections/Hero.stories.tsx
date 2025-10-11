@@ -18,11 +18,11 @@ const data: HeroSection = {
   id: 'hero',
   title: 'Welcome to My Website',
   subtitle: 'This is a brief description of what my website is about.',
-  'primary-button': { text: 'Get Started', href: '#' },
-  'secondary-button': { text: 'Learn More', href: '#' },
+  primary_button: { text: 'Get Started', href: '#' },
+  secondary_button: { text: 'Learn More', href: '#' },
   image: {
     href: 'hero.webp',
-    'invert-on': 'light',
+    invert_on: 'light',
   },
 };
 
@@ -68,7 +68,7 @@ export const ImageInvertOnLight: Story = {
     ...data,
     image: {
       href: data.image?.href,
-      'invert-on': 'light',
+      invert_on: 'light',
     },
   },
 };
@@ -78,7 +78,7 @@ export const ImageInvertOnDark: Story = {
     ...data,
     image: {
       href: data.image?.href,
-      'invert-on': 'dark',
+      invert_on: 'dark',
     },
   },
 };
@@ -93,6 +93,6 @@ export const NoImage: Story = {
 export const NoSecondaryButton: Story = {
   args: {
     ...data,
-    'secondary-button': undefined,
+    secondary_button: undefined,
   },
 };

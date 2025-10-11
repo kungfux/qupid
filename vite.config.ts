@@ -18,7 +18,7 @@ const dirname =
 const configuration = new ConfigurationManager().getConfiguration();
 
 export default defineConfig({
-  base: configuration.site?.['base-url'] || '',
+  base: configuration.site?.base_url || '',
   plugins: [
     react(),
     tailwindcss(),

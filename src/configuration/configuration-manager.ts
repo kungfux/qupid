@@ -19,7 +19,7 @@ class ConfigurationManager {
       info(this.format(this.messageUseConfiguration, this.configurationFile));
 
       this.applyEnvironmentOverrides(configuration);
-      info('🛠️ Configuration:', configuration);
+      info('🛠️ Configuration:', JSON.stringify(configuration, null, 2));
 
       return configuration as Configuration;
     }
@@ -44,7 +44,7 @@ class ConfigurationManager {
 
     if (envVars.QUPID_BASE_URL) {
       configuration.site = configuration.site || {};
-      configuration.site['base-url'] = envVars.QUPID_BASE_URL;
+      configuration.site.base_url = envVars.QUPID_BASE_URL;
     }
 
     return configuration;

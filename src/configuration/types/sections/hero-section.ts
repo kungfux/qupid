@@ -9,6 +9,6 @@ export interface HeroSection extends RepeatableSection {
   title: string;
   subtitle: string;
   image?: Image;
-  'primary-button': Button;
-  'secondary-button'?: Button;
+  primary_button: Button;
+  secondary_button?: Button;
 }

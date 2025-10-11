@@ -8,5 +8,5 @@ export type ImageInvert = (typeof ImageInvert)[keyof typeof ImageInvert];
 export interface Image {
   href?: string;
   fa?: string;
-  'invert-on'?: ImageInvert;
+  invert_on?: ImageInvert;
 }
