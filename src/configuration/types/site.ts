@@ -3,6 +3,7 @@ export interface Site {
   title?: string;
   favicon_url?: string;
   seo?: SEO;
+  analytics?: Analytics;
 }
 
 export interface SEO {
@@ -11,4 +12,13 @@ export interface SEO {
   canonical_url?: string;
   image?: string;
   keywords?: string[];
+}
+
+export interface Analytics {
+  cloudflare?: string;
+  fathom?: string;
+  goatcounter?: string;
+  google?: string;
+  matomo?: string;
+  umami?: string;
 }

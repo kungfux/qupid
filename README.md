@@ -49,6 +49,8 @@ sections:
   - 🗂️ [Create from template](#️-create-from-template)
 - 🛠️ [Configuration](#️-configuration)
   - 🕸️ [Site block](#️-site-block)
+    - 🔍 [SEO settings](#-seo-settings)
+    - 📊 [Analytics](#-analytics)
   - 🧱 [Sections block](#-sections-block)
   - 🎨 [Theme block](#-theme-block)
   - ⚓ [Section anchors](#-section-anchors)
@@ -86,6 +88,7 @@ Qupid comes with pre-built sections that you can use to create your landing page
 - Font Awesome support
 - SEO optimization with meta tags
 - Open Graph tags for better social media sharing
+- Analytics integration
 
 ## 🚀 How to Use
 
@@ -278,13 +281,22 @@ Configuration that describes the structure and the content of the website to be 
 
 `Site` block is used to define site's title, favicon, base URL and SEO-related settings.
 
-SEO settings are optional but recommended to improve your website's visibility on search engines and social media platforms. Each SEO property generates corresponding meta tags in the HTML head section as well as Open Graph tags for better sharing on social media.
-
 ```yml
 site:
   base_url: /qupid
   title: Qupid
   favicon_url: /favicon.ico
+```
+
+> [!NOTE]
+> The `base_url` is required if your website is hosted in a subdirectory like `https://<your-github-username>.github.io/<your-repository-name>/` to make sure all links and assets are correctly resolved. Omit it if your website is hosted in the root directory like `https://<your-domain>/`. For GitHub Pages, the `base_url` is being set automatically from the repository name in both the custom GitHub action and the template repository workflow.
+
+#### 🔍 SEO settings
+
+SEO settings are optional but recommended to improve your website's visibility on search engines and social media platforms. Each SEO property generates corresponding meta tags in the HTML head section as well as Open Graph tags for better sharing on social media.
+
+```yml
+site:
   seo:
     description: Effortlessly build landing page for your product with declarative configuration and customizable sections.
     author: kungfux
@@ -301,8 +313,20 @@ site:
       - template repository
 ```
 
-> [!NOTE]
-> The `base_url` is required if your website is hosted in a subdirectory like `https://<your-github-username>.github.io/<your-repository-name>/` to make sure all links and assets are correctly resolved. Omit it if your website is hosted in the root directory like `https://<your-domain>/`. For GitHub Pages, the `base_url` is being set automatically from the repository name in both the custom GitHub action and the template repository workflow.
+#### 📊 Analytics
+
+You can enable one or more analytics providers to track your website traffic. Just provide the required identifier for each provider you want to use.
+
+```yml
+site:
+  analytics:
+    google: G-XXXXXXXXXX       # Google Analytics Measurement ID
+    cloudflare: YOUR_TOKEN     # Cloudflare Web Analytics token
+    fathom: YOUR_SITE_ID       # Fathom Analytics site ID
+    goatcounter: yoursubdomain # GoatCounter subdomain (without https:// and .goatcounter.com)
+    matomo: https://matomo.yourdomain.com/YOUR_SITE_ID # Matomo Analytics URL and site ID
+    umami: https://umami.yourdomain.com/YOUR_WEBSITE_ID # Umami Analytics URL and website ID
+```
 
 ### 🧱 Sections block
 

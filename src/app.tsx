@@ -1,5 +1,6 @@
 import { ThemeProvider } from '@/theme-provider';
 
+import { Analytics } from './analytics';
 import './app.css';
 import type { Configuration } from './configuration/types/configuration';
 import {
@@ -29,6 +30,7 @@ function App() {
   return (
     <>
       <Head {...configuration?.site} />
+      <Analytics {...configuration?.site?.analytics} />
 
       <ThemeProvider defaultTheme="dark" storageKey="theme">
         {header && (

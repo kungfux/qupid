@@ -15,6 +15,8 @@ site:
       - product website
       - github action
       - template repository
+  analytics:
+    google: G-T00VZN91GS
 
 sections:
   header:
@@ -111,6 +113,9 @@ sections:
       - title: Open Graph Tags
         description: Enhance your link sharing on social media platforms with customizable [Open Graph](https://ogp.me/) tags.
         icon: fas fa-share-alt
+      - title: Web Analytics
+        description: Integrate with popular analytics providers like [Google Analytics](https://analytics.google.com/) and others to track your website's performance.
+        icon: fas fa-chart-line
 
   get_started:
     type: steps
@@ -211,9 +216,6 @@ sections:
     title: What's next?
     subtitle: These exciting features are already on the roadmap.
     cards:
-      - title: Analytics Integration
-        description: Monitor visitor behavior and site performance with your favorite analytics tools.
-        icon: fas fa-chart-pie
       - title: Expanded Sections
         description: Access more layout options for deeper adoption and customization.
         icon: fas fa-thumbs-up
