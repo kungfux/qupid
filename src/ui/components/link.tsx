@@ -1,17 +1,30 @@
+import type { Link } from '@/configuration/types/items/link';
 import { resolveHref } from '@/href';
 
-interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+import { TextTooltip } from './tooltip';
+
+interface LinkProps
+  extends Link,
+    React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   className?: string;
   children?: React.ReactNode;
 }
 
-export function Link({ href, className, children, ...rest }: LinkProps) {
+export function Link({
+  href,
+  tooltip,
+  className,
+  children,
+  ...rest
+}: LinkProps) {
   const resolvedHref = resolveHref(href);
 
   return (
-    <a href={resolvedHref} className={className} {...rest}>
-      {children}
-    </a>
+    <TextTooltip text={tooltip}>
+      <a href={resolvedHref} className={className} {...rest}>
+        {children}
+      </a>
+    </TextTooltip>
   );
 }

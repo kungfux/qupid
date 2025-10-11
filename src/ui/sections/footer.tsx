@@ -45,6 +45,7 @@ export default function Footer({
                 <Link
                   key={key}
                   href={link.href}
+                  tooltip={link.tooltip}
                   aria-label={key}
                   className="inline-flex whitespace-nowrap items-center justify-center text-sm font-medium cursor-pointer min-h-8 text-foreground hover:text-accent-foreground transition-all"
                 >

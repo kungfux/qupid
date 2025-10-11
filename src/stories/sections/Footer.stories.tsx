@@ -23,10 +23,10 @@ const data: FooterSection = {
   description: 'This is my awesome website footer description.',
   copyright: '© 2025 My Website. All rights reserved.',
   links: {
-    home: { text: 'Home', href: '#' },
-    services: { text: 'Services', href: '#' },
-    contact: { text: 'Contact', href: '#' },
-    about: { text: 'About', href: '#' },
+    home: { text: 'Home', href: '#', tooltip: 'Go to Home' },
+    services: { text: 'Services', href: '#', tooltip: 'View our Services' },
+    contact: { text: 'Contact', href: '#', tooltip: 'Contact Us' },
+    about: { text: 'About', href: '#', tooltip: 'Learn more About Us' },
   },
 };
 

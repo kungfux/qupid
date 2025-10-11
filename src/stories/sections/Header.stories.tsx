@@ -21,10 +21,10 @@ const data: HeaderSection = {
   },
   title: 'My Website',
   links: {
-    home: { text: 'Home', href: '#' },
-    services: { text: 'Services', href: '#' },
-    contact: { text: 'Contact', href: '#' },
-    about: { text: 'About', href: '#' },
+    home: { text: 'Home', href: '#', tooltip: 'Go to homepage' },
+    services: { text: 'Services', href: '#', tooltip: 'View our services' },
+    contact: { text: 'Contact', href: '#', tooltip: 'Contact us' },
+    about: { text: 'About', href: '#', tooltip: 'Learn more about us' },
   },
 };
 

@@ -5,6 +5,7 @@ import { Link } from '@/ui/components/link';
 import { Markdown } from '@/ui/components/markdown';
 import { Sheet, SheetContent, SheetTrigger } from '@/ui/components/sheet';
 import { ThemeToggle } from '@/ui/components/theme-toggle';
+import { TextTooltip } from '@/ui/components/tooltip';
 import { MenuIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -36,7 +37,9 @@ export default function Header({ logo, title, links }: HeaderSection) {
       {isOverflowing && (
         <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
           <SheetTrigger className="p-2">
-            <MenuIcon className="h-5 w-5" aria-label="Menu" />
+            <TextTooltip text="Open Menu">
+              <MenuIcon className="h-5 w-5" aria-label="Menu" />
+            </TextTooltip>
           </SheetTrigger>
           <SheetContent side="left">
             <div className="flex flex-col gap-3 px-6 py-6">
@@ -83,6 +86,7 @@ export default function Header({ logo, title, links }: HeaderSection) {
               <Link
                 key={key}
                 href={link.href}
+                tooltip={link.tooltip}
                 className="inline-flex whitespace-nowrap items-center justify-center text-muted-foreground font-medium cursor-pointer h-8 px-3 hover:text-accent-foreground hover:border-b hover:border-b-accent-foreground transition-all"
               >
                 {link.text}

@@ -5,6 +5,13 @@ on:
     branches:
       - main
       - master
+    paths-ignore:
+      - ".github/**"
+      - "!.github/workflows/cd.yml"
+      - ".devcontainer/**"
+      - .gitignore
+      - "*.md"
+      - LICENSE
   workflow_dispatch:
 
 permissions:

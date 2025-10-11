@@ -50,7 +50,7 @@ sections:
 - 🛠️ [Configuration](#️-configuration)
   - 🕸️ [Site block](#️-site-block)
     - 🔍 [SEO settings](#-seo-settings)
-    - 📊 [Analytics](#-analytics)
+    - 📊 [Analytics settings](#-analytics-settings)
   - 🧱 [Sections block](#-sections-block)
   - 🎨 [Theme block](#-theme-block)
   - ⚓ [Section anchors](#-section-anchors)
@@ -313,7 +313,7 @@ site:
       - template repository
 ```
 
-#### 📊 Analytics
+#### 📊 Analytics settings
 
 You can enable one or more analytics providers to track your website traffic. Just provide the required identifier for each provider you want to use.
 
@@ -386,6 +386,7 @@ sections:
       hero:
         text: Link to Hero Section
         href: '#hero1'
+        tooltip: Go to Hero Section
 
   hero1:
     type: hero

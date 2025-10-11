@@ -239,12 +239,15 @@ sections:
       github:
         icon: fab fa-github
         href: https://github.com/kungfux/qupid
+        tooltip: Star on GitHub
       linkedin:
         icon: fab fa-linkedin
         href: https://www.linkedin.com/in/kungfux/
+        tooltip: Connect on LinkedIn
       website:
         icon: fas fa-globe
         href: https://kungfux.github.io
+        tooltip: Visit My Blog
 
 theme:
   colors:
