@@ -15,10 +15,15 @@ import {
   STEPS_SECTION_TYPE,
   type StepsSection,
 } from './configuration/types/sections/steps-section';
+import {
+  TERMINAL_SECTION_TYPE,
+  type TerminalSection,
+} from './configuration/types/sections/terminal-section';
 import Cards from './ui/sections/cards';
 import Faq from './ui/sections/faq';
 import Hero from './ui/sections/hero';
 import Steps from './ui/sections/steps';
+import { Terminal } from './ui/sections/terminal';
 
 export default function Sections({ sections }: Record<string, Section>) {
   return (
@@ -75,6 +80,19 @@ export default function Sections({ sections }: Record<string, Section>) {
               title={faq.title}
               subtitle={faq.subtitle}
               items={faq.items}
+            />
+          );
+        }
+
+        case TERMINAL_SECTION_TYPE: {
+          const terminal = section as TerminalSection;
+          return (
+            <Terminal
+              id={key}
+              key={key}
+              title={terminal.title}
+              subtitle={terminal.subtitle}
+              window={terminal.window}
             />
           );
         }

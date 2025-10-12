@@ -66,14 +66,15 @@ sections:
 
 Qupid comes with pre-built sections that you can use to create your landing page. You can choose which sections to include and in which order. Each section is customizable with various options.
 
-| Section | Description                                                                                   |
-| ------- | --------------------------------------------------------------------------------------------- |
-| Header  | Top section with logo, title, navigation links, and theme switcher.                           |
-| Footer  | Bottom section with logo, description, icon links, and copyright text.                        |
-| Hero    | Prominent section with image, title, subtitle, and primary/secondary buttons.                 |
-| Cards   | Section with title, subtitle, and multiple cards (icons with title and description).          |
-| Steps   | Section with title, subtitle, and multiple steps (numbered icons with title and description). |
-| FAQ     | Section with title, subtitle, and multiple questions with answers.                            |
+| Section  | Description                                                                                   |
+| -------- | --------------------------------------------------------------------------------------------- |
+| Header   | Top section with logo, title, navigation links, and theme switcher.                           |
+| Footer   | Bottom section with logo, description, icon links, and copyright text.                        |
+| Hero     | Prominent section with image, title, subtitle, and primary/secondary buttons.                 |
+| Cards    | Section with title, subtitle, and multiple cards (icons with title and description).          |
+| Steps    | Section with title, subtitle, and multiple steps (numbered icons with title and description). |
+| FAQ      | Section with title, subtitle, and multiple questions with answers.                            |
+| Terminal | Section with title, subtitle, and terminal-like code block with optional prompt.              |
 
 > [!TIP]
 > See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
@@ -84,7 +85,7 @@ Qupid comes with pre-built sections that you can use to create your landing page
 - Customizable themes (colors, fonts)
 - Dark theme support
 - Image inversion for light/dark mode
-- Markdown support
+- Markdown support with code highlighting
 - Font Awesome support
 - SEO optimization with meta tags
 - Open Graph tags for better social media sharing
@@ -320,9 +321,9 @@ You can enable one or more analytics providers to track your website traffic. Ju
 ```yml
 site:
   analytics:
-    google: G-XXXXXXXXXX       # Google Analytics Measurement ID
-    cloudflare: YOUR_TOKEN     # Cloudflare Web Analytics token
-    fathom: YOUR_SITE_ID       # Fathom Analytics site ID
+    google: G-XXXXXXXXXX # Google Analytics Measurement ID
+    cloudflare: YOUR_TOKEN # Cloudflare Web Analytics token
+    fathom: YOUR_SITE_ID # Fathom Analytics site ID
     goatcounter: yoursubdomain # GoatCounter subdomain (without https:// and .goatcounter.com)
     matomo: https://matomo.yourdomain.com/YOUR_SITE_ID # Matomo Analytics URL and site ID
     umami: https://umami.yourdomain.com/YOUR_WEBSITE_ID # Umami Analytics URL and website ID

@@ -33,18 +33,15 @@ sections:
       features:
         text: Features
         href: '#features'
-      integrations:
-        text: Integrations
-        href: '#integrations'
       get_started:
         text: Get Started
         href: '#get_started'
+      integrations:
+        text: Integrations
+        href: '#integrations'
       faq:
         text: FAQ
         href: '#faq'
-      roadmap:
-        text: Roadmap
-        href: '#roadmap'
       # resources:
       #   text: Resources
       #   href: '#resources'
@@ -62,6 +59,69 @@ sections:
     secondary_button:
       text: Learn More
       href: https://github.com/kungfux/qupid?tab=readme-ov-file#qupid
+
+  configuration_example:
+    type: terminal
+    title: Easy for Everyone
+    subtitle: Define your website structure and content in a simple YAML file.
+    window:
+      title: configuration.yaml
+      code: |-
+        ```yaml
+        site:
+          title: Qupid - Effortless Landing Page Builder
+          seo:
+            description: |
+              Effortlessly build landing page for your product
+              with declarative configuration and customizable sections.
+            author: Alexander Fuks
+            canonical_url: https://kungfux.github.io/qupid/
+            keywords:
+              - landing page builder
+              - static site builder
+          analytics:
+            google: G-T00VZN91GS
+
+        sections:
+          header:
+            type: header
+            logo:
+              href: /favicon-24x24.png
+            title: Qupid
+            links:
+              home:
+                text: Home
+                href: '#hero'
+
+          hero:
+            type: hero
+            title: Build Landing Pages with Qupid
+            subtitle: |
+              Effortlessly build landing page for your product
+              with declarative configuration and customizable sections.
+            image:
+              href: /hero.webp
+              invert_on: dark
+            primary_button:
+              text: Get Started
+              href: https://github.com/kungfux/qupid?tab=readme-ov-file#-how-to-use
+            secondary_button:
+              text: Learn More
+              href: https://github.com/kungfux/qupid?tab=readme-ov-file#qupid
+
+          footer:
+            type: footer
+            logo:
+              href: /favicon-24x24.png
+            title: Qupid
+            description: Effortlessly build landing page for your product.
+            copyright: © {year} Qupid. All rights reserved.
+            links:
+              github:
+                icon: fab fa-github
+                href: https://github.com/kungfux/qupid
+                tooltip: Star on GitHub
+        ```
 
   features:
     type: cards
@@ -90,6 +150,18 @@ sections:
         description: Free to use and modify — developed and maintained by the community.
         icon: fas fa-code-branch
 
+  get_started:
+    type: steps
+    title: Get Started in 3 Easy Steps
+    subtitle: Follow these simple steps to launch your product website quickly.
+    steps:
+      - title: Choose Setup Method
+        description: Select either the custom GitHub Action or the template repository workflow to kickstart your project.
+      - title: Create Configuration
+        description: Define your website structure and content in the `configuration.yaml` file or action workflow file.
+      - title: Build & Deploy
+        description: Generate your static site and deploy it to your preferred hosting service like GitHub Pages, Netlify, or Vercel.
+
   integrations:
     type: cards
     title: Seamless Integrations
@@ -117,24 +189,12 @@ sections:
         description: Integrate with popular analytics providers like [Google Analytics](https://analytics.google.com/) and others to track your website's performance.
         icon: fas fa-chart-line
 
-  get_started:
-    type: steps
-    title: Get Started in 3 Easy Steps
-    subtitle: Follow these simple steps to launch your product website quickly.
-    steps:
-      - title: Choose Setup Method
-        description: Select either the custom GitHub Action or the template repository workflow to kickstart your project.
-      - title: Create Configuration
-        description: Define your website structure and content in the `configuration.yaml` file or action workflow file.
-      - title: Build & Deploy
-        description: Generate your static site and deploy it to your preferred hosting service like GitHub Pages, Netlify, or Vercel.
-
-  try_now:
+  build_now:
     type: hero
-    title: Try Now
+    title: Build Now
     subtitle: Build landing page for your product within just a few minutes.
     primary_button:
-      text: Build Now
+      text: Get Started
       href: https://github.com/kungfux/qupid?tab=readme-ov-file#-how-to-use
     secondary_button:
       text: Learn More
@@ -170,11 +230,23 @@ sections:
         answer: |+
           You can write and format your content using Markdown syntax, which is simple and widely used for creating formatted text.
           Qupid supports Markdown in various sections, allowing you to use Markdown for:
+
           - **Bold text**
           - _Italic text_
+          - ~~Strikethrough~~
           - [Links](https://example.com)
           - `Inline code`
-          - Lists and more
+          - Numbered lists
+          - Unordered lists
+          - Task lists
+          - Images
+          - Blockquotes
+          - Code blocks
+
+          ```js
+          // Code blocks
+          console.log('Hello, Qupid!');
+          ```
 
           Read more about Markdown [here](https://www.markdownguide.org/).
 
@@ -210,21 +282,6 @@ sections:
 
       - question: How can I contribute to Qupid?
         answer: Contributions are welcome! You can contribute by reporting issues, suggesting features, or submitting pull requests on the [GitHub repository](https://github.com/kungfux/qupid).
-
-  roadmap:
-    type: cards
-    title: What's next?
-    subtitle: These exciting features are already on the roadmap.
-    cards:
-      - title: Expanded Sections
-        description: Access more layout options for deeper adoption and customization.
-        icon: fas fa-thumbs-up
-      - title: Custom Components
-        description: Extend functionality with your own React components.
-        icon: fas fa-cubes
-      - title: Multi-language Support
-        description: Reach a global audience with built-in support for multiple languages.
-        icon: fas fa-globe
 
   footer:
     type: footer
