@@ -11,7 +11,6 @@ import {
   HEADER_SECTION_TYPE,
   type HeaderSection,
 } from './configuration/types/sections/header-section';
-import { Head } from './head';
 import Sections from './sections';
 import Footer from './ui/sections/footer';
 import Header from './ui/sections/header';
@@ -29,7 +28,6 @@ const footer = Object.values(configuration?.sections || {}).find(
 function App() {
   return (
     <>
-      <Head {...configuration?.site} />
       <Analytics {...configuration?.site?.analytics} />
 
       <ThemeProvider defaultTheme="dark" storageKey="theme">

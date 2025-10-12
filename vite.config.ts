@@ -7,6 +7,7 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import ViteRestart from 'vite-plugin-restart';
 
+import { generateMetaTags } from './head';
 import ConfigurationManager from './src/configuration/configuration-manager';
 import applyTheme from './vite-plugin-apply-theme';
 
@@ -28,6 +29,15 @@ export default defineConfig({
     applyTheme({
       theme: configuration.theme || {},
     }),
+    {
+      name: 'transform-index-html',
+      transformIndexHtml(html) {
+        return {
+          html,
+          tags: generateMetaTags(configuration.site || {}),
+        };
+      },
+    },
   ],
   resolve: {
     alias: {
