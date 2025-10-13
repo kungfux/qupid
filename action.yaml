@@ -10,9 +10,10 @@ inputs:
   configuration:
     description: Configuration in YAML format.
     required: true
-    default: |
+    default: |+
       site:
         title: My Website
+        favicon_url: https://raw.githubusercontent.com/kungfux/qupid/refs/heads/main/public/favicon.ico
 
       sections:
         header:
@@ -40,7 +41,7 @@ inputs:
           title: Welcome to My Website
           subtitle: The best place to showcase your product.
           image:
-            href: https://www.digitalsilk.com/wp-content/uploads/2020/06/website-development-process-hero-image.png
+            href:  https://kungfux.github.io/qupid/og-image.png
             invert_on: light
           primary_button:
             text: Get Started
@@ -48,6 +49,26 @@ inputs:
           secondary_button:
             text: Learn More
             href: #
+
+        terminal:
+          type: terminal
+          title: Stackbitz Playground
+          subtitle: Run the development server with a single command.
+          window:
+            title: kungfux@linux:~/qupid
+            code: |+
+              \`\`\`bash
+              \$ npm run dev
+              > qupid@1.0.0 dev
+              > vite
+
+                VITE v7.1.9  ready in 300 ms
+
+                ➜  Local:   http://localhost:5173/
+                ➜  Network: use --host to expose
+                ➜  press h to show help
+              \`\`\`
+            prompt: true
 
         features:
           type: cards

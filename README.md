@@ -57,6 +57,7 @@ sections:
   - Ⓜ️ [Markdown support](#ⓜ️-markdown-support)
   - 🔣 [Font Awesome support](#-font-awesome-support)
   - 🖼️ [Images and light/dark themes](#️-images-and-lightdark-themes)
+  - 📝 [Special characters in YAML](#-special-characters-in-yaml)
 - 🤝 [Feedback and Contributions](#-feedback-and-contributions)
 - 📃 [License](#-license)
 
@@ -135,7 +136,7 @@ jobs:
         uses: kungfux/qupid@main
         with:
           # Define your Qupid configuration here as a YAML string
-          configuration: |
+          configuration: |+
             site:
               title: My Website
               description: This is my website built with Qupid.
@@ -276,6 +277,8 @@ If you want to have a new separate repository for your landing page, you can use
 
 ## 🛠️ Configuration
 
+Configuring your landing page is done by YAML notation. If you are not familiar with YAML, you can [Learn YAML in Y minutes](https://learnxinyminutes.com/yaml/).
+
 Configuration that describes the structure and the content of the website to be generated should be defined in the `configuration.yaml` file in the root of the project (or in case of using the custom GitHub action, it can be defined directly in the workflow file as a multi-line string). There are 3 main configuration blocks: `site`, `sections`, and optinally `theme`.
 
 ### 🕸️ Site block
@@ -293,7 +296,7 @@ site:
 > [!NOTE]
 > The `base_url` is required if your website is hosted in a subdirectory like `https://<your-github-username>.github.io/<your-repository-name>/` to make sure all links and assets are correctly resolved. Omit it if your website is hosted in the root directory like `https://<your-domain>/`.
 >
-> For GitHub Pages, both `url` and `base_url` are being set automatically by the custom GitHub action and the template repository workflow, so these settings can be omitted. In case you use custom domain, you have to set the `url`  property accordingly and optionally `base_url` if needed.
+> For GitHub Pages, both `url` and `base_url` are being set automatically by the custom GitHub action and the template repository workflow, so these settings can be omitted. In case you use custom domain, you have to set the `url` property accordingly and optionally `base_url` if needed.
 
 #### 🔍 SEO settings
 
@@ -442,6 +445,28 @@ sections:
       href: /hero-light.png
       invert_on: dark
 ```
+
+### 📝 Special characters in YAML
+
+YAML has special characters that need to be escaped or enclosed in quotes to be interpreted correctly. This is especially important for GitHub custom action where the configuration is defined as a multi-line string in the workflow file.
+
+Here are some common special characters and how to handle them:
+
+- `:`, `#`, `$`, `-`, `,`, `{`, `}`, `[`, `]`, `&`, `*`, `%`, `|`, `>` (special characters)
+
+  Use quotes if they are part of a string value or escape them with a backslash. Example: `title: "My Title: An Introduction"` or `title: My Title\: An Introduction`.
+
+- `"`, `'` (double and single quotes)
+
+  Use double or single quotes to enclose strings with special characters or spaces. Example: `title: 'My "Special" Title'` or `title: "My 'Special' Title"`.
+
+- `\` (backslash)
+
+  Use quotes if the backslash is part of a string value. Example: `path: "C:\\Program Files\\MyApp"`.
+
+- `` ` `` (backtick)
+
+  Use quotes if the backtick is part of a string value. Example: ```code: "Here is some `inline code` in a sentence."``` or use backslash to escape it: ```code: Here is some \`inline code\` in a sentence.```.
 
 ## 🤝 Feedback and Contributions
 
