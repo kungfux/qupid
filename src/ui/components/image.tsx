@@ -24,6 +24,6 @@ export function Image({ image, className, ...rest }: ImageProps) {
   return resolvedHref ? (
     <img src={resolvedHref} className={cn(className, invert)} {...rest} />
   ) : (
-    <i className={cn(fa, invert, className)}></i>
+    <i className={cn(fa, className)}></i>
   );
 }
