@@ -284,13 +284,16 @@ Configuration that describes the structure and the content of the website to be 
 
 ```yml
 site:
+  url: https://kungfux.github.io/qupid/
   base_url: /qupid
   title: Qupid
   favicon_url: /favicon.ico
 ```
 
 > [!NOTE]
-> The `base_url` is required if your website is hosted in a subdirectory like `https://<your-github-username>.github.io/<your-repository-name>/` to make sure all links and assets are correctly resolved. Omit it if your website is hosted in the root directory like `https://<your-domain>/`. For GitHub Pages, the `base_url` is being set automatically from the repository name in both the custom GitHub action and the template repository workflow.
+> The `base_url` is required if your website is hosted in a subdirectory like `https://<your-github-username>.github.io/<your-repository-name>/` to make sure all links and assets are correctly resolved. Omit it if your website is hosted in the root directory like `https://<your-domain>/`.
+>
+> For GitHub Pages, both `url` and `base_url` are being set automatically by the custom GitHub action and the template repository workflow, so these settings can be omitted. In case you use custom domain, you have to set the `url`  property accordingly and optionally `base_url` if needed.
 
 #### 🔍 SEO settings
 

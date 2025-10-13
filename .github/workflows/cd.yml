@@ -6,11 +6,11 @@ on:
       - main
       - master
     paths-ignore:
-      - ".github/**"
-      - "!.github/workflows/cd.yml"
-      - ".devcontainer/**"
+      - '.github/**'
+      - '!.github/workflows/cd.yml'
+      - '.devcontainer/**'
       - .gitignore
-      - "*.md"
+      - '*.md'
       - LICENSE
   workflow_dispatch:
 
@@ -45,8 +45,9 @@ jobs:
       - name: Test
         run: npm run lint
 
-      - name: Set QUPID_BASE_URL env variable
+      - name: Set default environment variables
         run: |
+          echo "QUPID_SITE_URL=https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY##*/}" >> $GITHUB_ENV
           echo "QUPID_BASE_URL=/${GITHUB_REPOSITORY##*/}" >> $GITHUB_ENV
 
       - name: Build Qupid

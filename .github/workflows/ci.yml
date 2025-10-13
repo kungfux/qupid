@@ -5,22 +5,22 @@ on:
     branches:
       - main
     paths-ignore:
-      - ".github/**"
-      - "!.github/workflows/ci.yml"
-      - ".devcontainer/**"
+      - '.github/**'
+      - '!.github/workflows/ci.yml'
+      - '.devcontainer/**'
       - .gitignore
-      - "*.md"
+      - '*.md'
       - LICENSE
   pull_request:
     branches:
       - main
     paths-ignore:
-    - ".github/**"
-    - "!.github/workflows/ci.yml"
-    - ".devcontainer/**"
-    - .gitignore
-    - "*.md"
-    - LICENSE
+      - '.github/**'
+      - '!.github/workflows/ci.yml'
+      - '.devcontainer/**'
+      - .gitignore
+      - '*.md'
+      - LICENSE
   workflow_dispatch:
 
 jobs:

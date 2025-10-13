@@ -1,4 +1,5 @@
 export interface Site {
+  url?: string;
   base_url?: string;
   title?: string;
   favicon_url?: string;

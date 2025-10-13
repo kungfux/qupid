@@ -42,8 +42,13 @@ class ConfigurationManager {
   ): Configuration {
     const envVars = getQupidVariables();
 
-    if (envVars.QUPID_BASE_URL) {
-      configuration.site = configuration.site || {};
+    configuration.site = configuration.site || {};
+
+    if (envVars.QUPID_SITE_URL && !configuration.site.url) {
+      configuration.site.url = envVars.QUPID_SITE_URL;
+    }
+
+    if (envVars.QUPID_BASE_URL && !configuration.site.base_url) {
       configuration.site.base_url = envVars.QUPID_BASE_URL;
     }
 
