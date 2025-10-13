@@ -17,7 +17,7 @@ export default function Hero({
       className="flex flex-col lg:flex-row gap-16 text-center items-center justify-center bg-background text-foreground py-4"
     >
       {image && image.href && (
-        <div className="relative w-3/4 lg:w-auto h-auto rounded-lg">
+        <div className="relative max-w-1/2 h-auto rounded-lg">
           <div className="absolute inset-0 rounded-lg ring-2 blur-md" />
           <Image
             image={image}
