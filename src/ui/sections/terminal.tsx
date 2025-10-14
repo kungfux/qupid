@@ -2,7 +2,7 @@ import type { TerminalSection } from '@/configuration/types/sections/terminal-se
 import { Markdown } from '@/ui/components/markdown';
 import { SectionTitle } from '@/ui/components/section-title';
 
-export function Terminal({ id, title, subtitle, window }: TerminalSection) {
+export default function Terminal({ id, title, subtitle, window }: TerminalSection) {
   const { title: window_title, code, prompt = false } = window;
 
   return (

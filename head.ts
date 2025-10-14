@@ -16,11 +16,11 @@ export function resolveHref(
     return href;
   }
 
-  return `${baseUrl}/${href}`.replace(/\/\/+/g, '/').replace(':/', '://');
+  return `${baseUrl || ''}/${href}`.replace(/\/\/+/g, '/').replace(':/', '://');
 }
 
 export function generateMetaTags(site: Site): HtmlTagDescriptor[] {
-  const { title, favicon_url, seo } = site;
+  const { base_url, title, favicon_url, seo } = site;
   const { description, canonical_url, author, keywords, image } = seo || {};
 
   const tags: HtmlTagDescriptor[] = [];
@@ -47,7 +47,7 @@ export function generateMetaTags(site: Site): HtmlTagDescriptor[] {
   if (favicon_url) {
     tags.push({
       tag: 'link',
-      attrs: { rel: 'icon', href: resolveHref(favicon_url) },
+      attrs: { rel: 'icon', href: resolveHref(favicon_url, base_url) },
       injectTo: 'head',
     });
   }
@@ -80,7 +80,7 @@ export function generateMetaTags(site: Site): HtmlTagDescriptor[] {
   if (image) {
     tags.push({
       tag: 'meta',
-      attrs: { property: 'og:image', content: resolveHref(image) },
+      attrs: { property: 'og:image', content: resolveHref(image, base_url) },
       injectTo: 'head',
     });
   }

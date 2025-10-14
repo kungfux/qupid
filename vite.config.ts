@@ -41,7 +41,7 @@ export default defineConfig({
     },
     Sitemap({
       hostname: configuration.site?.url || 'http://localhost:5173',
-      basePath: configuration.site?.base_url,
+      basePath: configuration.site?.base_url || '',
       changefreq: 'monthly',
     }),
   ],

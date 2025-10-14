@@ -62,7 +62,7 @@ sections:
 
   configuration_example:
     type: terminal
-    title: Easy for Everyone
+    title: Configuration Example
     subtitle: Define your website structure and content in a simple YAML file.
     window:
       title: configuration.yaml

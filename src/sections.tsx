@@ -23,7 +23,7 @@ import Cards from './ui/sections/cards';
 import Faq from './ui/sections/faq';
 import Hero from './ui/sections/hero';
 import Steps from './ui/sections/steps';
-import { Terminal } from './ui/sections/terminal';
+import Terminal from './ui/sections/terminal';
 
 export default function Sections({ sections }: Record<string, Section>) {
   return (

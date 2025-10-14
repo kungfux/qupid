@@ -1,5 +1,5 @@
 import type { TerminalSection } from '@/configuration/types/sections/terminal-section';
-import { Terminal } from '@/ui/sections/terminal';
+import Terminal from '@/ui/sections/terminal';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
