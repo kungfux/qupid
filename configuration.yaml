@@ -194,7 +194,6 @@ sections:
     title: Watch Qupid in Action
     subtitle: See how easy it is to create a landing page with Qupid.
     video:
-      type: youtube
       src: https://www.youtube.com/embed/xz5jZ1zwFC4
       ratio: 1.7777777777778 # 16 / 9 aspect ratio
 

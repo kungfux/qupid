@@ -20,7 +20,6 @@ const data: VideoSection = {
   subtitle: 'Local video file playback.',
   video: {
     src: 'https://www.w3schools.com/html/mov_bbb.mp4',
-    type: 'file',
   },
 };
 
@@ -37,7 +36,6 @@ export const YouTubeVideo: Story = {
     subtitle: 'YouTube video playback.',
     video: {
       src: 'https://www.youtube.com/embed/xz5jZ1zwFC4',
-      type: 'youtube',
     },
   },
 };
@@ -49,7 +47,6 @@ export const CustomRatio: Story = {
     subtitle: 'Video with custom aspect ratio of 4:3.',
     video: {
       src: 'https://www.w3schools.com/html/mov_bbb.mp4',
-      type: 'file',
       ratio: 4 / 3,
     },
   },

@@ -1,5 +1,3 @@
-# 🚀 Pull Request
-
 ## Type of Change
 
 <!-- Select the type(s) of change your PR introduces -->
