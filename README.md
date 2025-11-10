@@ -76,6 +76,7 @@ Qupid comes with pre-built sections that you can use to create your landing page
 | Steps    | Section with title, subtitle, and multiple steps (numbered icons with title and description). |
 | FAQ      | Section with title, subtitle, and multiple questions with answers.                            |
 | Terminal | Section with title, subtitle, and terminal-like code block with optional prompt.              |
+| Video    | Section with title, subtitle, and embedded video player.                                      |
 
 > [!TIP]
 > See [Storybook](https://kungfux.github.io/qupid/storybook/) for live demo of each section and how to configure them or use [Stackblitz](https://stackblitz.com/github/kungfux/qupid?file=configuration.yaml) to play with the configuration.
@@ -252,6 +253,7 @@ jobs:
                   twitter:
                     icon: fab fa-twitter
                     href: #
+
 ```
 
 </details>
@@ -339,7 +341,7 @@ site:
 
 Use `sections` block to define which sections should display and in which order.
 
-Each section has it's own configuration entries.Most of the elements are optional. Omit property declaration in the configuration if you don't need a section to display particular element.
+Each section has it's own configuration entries. Most of the elements are optional. Omit property declaration in the configuration if you don't need a section to display particular element.
 
 ```yml
 sections:
@@ -466,7 +468,7 @@ Here are some common special characters and how to handle them:
 
 - `` ` `` (backtick)
 
-  Use quotes if the backtick is part of a string value. Example: ```code: "Here is some `inline code` in a sentence."``` or use backslash to escape it: ```code: Here is some \`inline code\` in a sentence.```.
+  Use quotes if the backtick is part of a string value. Example: ``code: "Here is some `inline code` in a sentence."`` or use backslash to escape it: ``code: Here is some \`inline code\` in a sentence.``.
 
 ## 🤝 Feedback and Contributions
 

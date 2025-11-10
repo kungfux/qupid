@@ -189,6 +189,15 @@ sections:
         description: Integrate with popular analytics providers like [Google Analytics](https://analytics.google.com/) and others to track your website's performance.
         icon: fas fa-chart-line
 
+  video:
+    type: video
+    title: Watch Qupid in Action
+    subtitle: See how easy it is to create a landing page with Qupid.
+    video:
+      type: youtube
+      src: https://www.youtube.com/embed/xz5jZ1zwFC4
+      ratio: 1.7777777777778 # 16 / 9 aspect ratio
+
   build_now:
     type: hero
     title: Build Now

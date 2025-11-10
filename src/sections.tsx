@@ -19,11 +19,16 @@ import {
   TERMINAL_SECTION_TYPE,
   type TerminalSection,
 } from './configuration/types/sections/terminal-section';
+import {
+  VIDEO_SECTION_TYPE,
+  type VideoSection,
+} from './configuration/types/sections/video-section';
 import Cards from './ui/sections/cards';
 import Faq from './ui/sections/faq';
 import Hero from './ui/sections/hero';
 import Steps from './ui/sections/steps';
 import Terminal from './ui/sections/terminal';
+import Video from './ui/sections/video';
 
 export default function Sections({ sections }: Record<string, Section>) {
   return (
@@ -93,6 +98,19 @@ export default function Sections({ sections }: Record<string, Section>) {
               title={terminal.title}
               subtitle={terminal.subtitle}
               window={terminal.window}
+            />
+          );
+        }
+
+        case VIDEO_SECTION_TYPE: {
+          const video = section as VideoSection;
+          return (
+            <Video
+              id={key}
+              key={key}
+              title={video.title}
+              subtitle={video.subtitle}
+              video={video.video}
             />
           );
         }
