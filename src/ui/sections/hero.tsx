@@ -2,6 +2,7 @@ import type { HeroSection } from '@/configuration/types/sections/hero-section';
 import { Button } from '@/ui/components/button';
 import { Image } from '@/ui/components/image';
 import { Markdown } from '@/ui/components/markdown';
+import { Section } from '@/ui/components/section';
 
 export default function Hero({
   id,
@@ -12,10 +13,7 @@ export default function Hero({
   secondary_button: secondaryButton,
 }: HeroSection) {
   return (
-    <section
-      id={id}
-      className="flex flex-col lg:flex-row gap-16 text-center items-center justify-center bg-background text-foreground py-4"
-    >
+    <Section id={id} className="flex flex-col lg:flex-row gap-16 text-center">
       {image && image.href && (
         <div className="relative max-w-1/2 h-auto rounded-lg">
           <div className="absolute inset-0 rounded-lg ring-2 blur-md" />
@@ -68,6 +66,6 @@ export default function Hero({
           )}
         </div>
       )}
-    </section>
+    </Section>
   );
 }

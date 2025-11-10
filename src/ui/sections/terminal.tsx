@@ -1,16 +1,17 @@
 import type { TerminalSection } from '@/configuration/types/sections/terminal-section';
 import { Markdown } from '@/ui/components/markdown';
-import { SectionTitle } from '@/ui/components/section-title';
+import { Section } from '@/ui/components/section';
 
-export default function Terminal({ id, title, subtitle, window }: TerminalSection) {
+export default function Terminal({
+  id,
+  title,
+  subtitle,
+  window,
+}: TerminalSection) {
   const { title: window_title, code, prompt = false } = window;
 
   return (
-    <section
-      id={id}
-      className="flex flex-col gap-3 items-center bg-background text-foreground py-4"
-    >
-      <SectionTitle title={title} subtitle={subtitle} />
+    <Section id={id} title={title} subtitle={subtitle}>
       <div className="w-3/4 max-w-5xl mx-auto">
         <div className="rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.5)] overflow-hidden font-mono w-full flex flex-col">
           <div className="flex justify-center text-center gap-2 px-3 py-2 h-10 text-[0.9em] rounded-t-lg bg-[#dedede] text-[#454649] ">
@@ -34,6 +35,6 @@ export default function Terminal({ id, title, subtitle, window }: TerminalSectio
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

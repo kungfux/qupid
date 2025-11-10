@@ -6,14 +6,13 @@ import {
   AccordionTrigger,
 } from '@/ui/components/accordion';
 import { Markdown } from '@/ui/components/markdown';
-import { SectionTitle } from '@/ui/components/section-title';
+import { Section } from '@/ui/components/section';
 
-export default function Faq(props: FaqSection) {
+export default function Faq({ id, title, subtitle, items }: FaqSection) {
   return (
-    <section id={props.id} className="bg-background text-foreground py-4">
-      <SectionTitle title={props.title} subtitle={props.subtitle} />
+    <Section id={id} title={title} subtitle={subtitle}>
       <Accordion type="single" collapsible className="w-full max-w-3xl mx-auto">
-        {props.items?.map((item, index) => (
+        {items?.map((item, index) => (
           <AccordionItem key={index} value={`item-${index}`}>
             <AccordionTrigger className="cursor-pointer">
               <Markdown content={item.question || ''} />
@@ -24,6 +23,6 @@ export default function Faq(props: FaqSection) {
           </AccordionItem>
         ))}
       </Accordion>
-    </section>
+    </Section>
   );
 }
