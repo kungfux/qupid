@@ -58,7 +58,7 @@ const preview: Preview = {
       return isDualMode ? (
         <DualThemeWrapper>{Story(context.args, context)}</DualThemeWrapper>
       ) : (
-        <div className={`h-screen w-screen bg-background ${theme}`}>
+        <div className={`h-screen w-full bg-background ${theme}`}>
           {Story(context.args, context)}
         </div>
       );

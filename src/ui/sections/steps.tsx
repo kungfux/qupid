@@ -1,15 +1,11 @@
 import type { StepsSection } from '@/configuration/types/sections/steps-section';
 import { cn } from '@/lib/utils';
 import { Markdown } from '@/ui/components/markdown';
-import { SectionTitle } from '@/ui/components/section-title';
+import { Section } from '@/ui/components/section';
 
 export default function Steps({ id, title, subtitle, steps }: StepsSection) {
   return (
-    <section
-      id={id}
-      className="flex flex-col gap-3 items-center justify-center bg-background text-foreground py-4"
-    >
-      <SectionTitle title={title} subtitle={subtitle} />
+    <Section id={id} title={title} subtitle={subtitle}>
       <div className="flex flex-col max-w-full overflow-hidden md:flex-row gap-8">
         {steps?.map((step, index) => (
           <div
@@ -38,6 +34,6 @@ export default function Steps({ id, title, subtitle, steps }: StepsSection) {
           </div>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }
